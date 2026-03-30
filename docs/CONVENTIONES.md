@@ -17,6 +17,7 @@ No todas las carpetas tienen las tres ramas; algunas solo tienen `R/` o mezclan 
 - **P0** — Núcleo mínimo: `principal`, `imprimir`, enteros, aritmética, comparaciones, condicionales, bucles, texto básico, E/S inmediata.
 - **P1** — Funciones, flechas/`macro`, `llamar`, módulos `usar`/`enviar`, flotantes, conversiones, caracter, entrada/salida avanzada, `seleccionar`/`intentar`, etc.
 - **P2** — `registro`, vectores, matrices, trigonometría, bits/unsigned, operadores compuestos, listas, mapas.
+- **P3** — Cadenas y utilidades de texto (`concatenar`, `longitud`/`dividir`, copias, minúsculas, etc.); la batería [P3_30_cadenas_utilidades](../P3_30_cadenas_utilidades/README.md) documenta aridades y alias.
 
 Los nombres de carpeta (`P0_03_entero_...`, `P1_12_funciones_flecha`, …) siguen el **orden pedagógico** del catálogo interno del equipo (no publicado en GitHub). La documentación pública del lenguaje está en **[JASBOOTSTUDIO](https://github.com/JASBOOTSTUDIOS/JASBOOTSTUDIO)**.
 

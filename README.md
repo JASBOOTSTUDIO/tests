@@ -25,7 +25,7 @@ Así el historial se mantiene **ligero** y alineado con la regla: *solo lo neces
 
 ## Cómo se organizan las pruebas
 
-1. **Prioridades P0 → P2** — De lo más básico (`principal`, `imprimir`, enteros) hasta registros, vectores, matrices, listas y mapas.  
+1. **Prioridades P0 → P3** — De lo más básico (`principal`, `imprimir`, enteros) hasta registros, vectores, matrices, listas, mapas y utilidades de texto (p. ej. [P3_30_cadenas_utilidades](P3_30_cadenas_utilidades/README.md)).  
 2. **Carpetas E / R / S** — Muchas baterías separan **errores**, casos **válidos exigentes** y **estrés**. Detalle en [docs/CONVENTIONES.md](docs/CONVENTIONES.md).  
 3. **`estres/` y `S_*`** — Escenarios grandes, demos y cargas de CPU o de módulos.  
 4. **Índice completo** — Tabla de todas las carpetas: [docs/INDICE_BATERIAS.md](docs/INDICE_BATERIAS.md).
