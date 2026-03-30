@@ -10,6 +10,8 @@ En muchas baterías, los archivos se agrupan por **objetivo**:
 | **R/** | **Rendimiento** y casos **válidos** más exigentes: bucles grandes, muchas cadenas, operaciones repetidas, escenarios correctos que estresan una construcción concreta. Notas en `NOTAS_R.md` cuando existen. |
 | **S/** | **Estrés** e **integración**: presión de pila, muchas llamadas, listas/mapas grandes, escenarios que combinan varias características. `NOTAS_S.md` documenta salidas esperadas o cómo recalibrar si cambia la VM. |
 
+El contenido recomendado de cada `NOTAS_*.md` (un bloque por archivo de prueba, tablas de salida, etc.) está descrito en [GUIA_NOTAS_E_R_S.md](GUIA_NOTAS_E_R_S.md).
+
 No todas las carpetas tienen las tres ramas; algunas solo tienen `R/` o mezclan criterios en el `README.md` local.
 
 ## Prioridades P0, P1, P2, …
@@ -17,7 +19,7 @@ No todas las carpetas tienen las tres ramas; algunas solo tienen `R/` o mezclan 
 - **P0** — Núcleo mínimo: `principal`, `imprimir`, enteros, aritmética, comparaciones, condicionales, bucles, texto básico, E/S inmediata.
 - **P1** — Funciones, flechas/`macro`, `llamar`, módulos `usar`/`enviar`, flotantes, conversiones, caracter, entrada/salida avanzada, `seleccionar`/`intentar`, etc.
 - **P2** — `registro`, vectores, matrices, trigonometría, bits/unsigned, operadores compuestos, listas, mapas.
-- **P3** — Cadenas y utilidades de texto (`concatenar`, `longitud`/`dividir`, copias, minúsculas, etc.); la batería [P3_30_cadenas_utilidades](../P3_30_cadenas_utilidades/README.md) documenta aridades y alias.
+- **P3** — Cadenas y utilidades de texto (`concatenar`, `longitud`/`dividir`, `extraer_*`, etc.); ejemplos con NOTAS detalladas: [P3_30_cadenas_utilidades](../P3_30_cadenas_utilidades/README.md), [P3_31_extraer_subtexto_y_alrededor](../P3_31_extraer_subtexto_y_alrededor/README.md).
 
 Los nombres de carpeta (`P0_03_entero_...`, `P1_12_funciones_flecha`, …) siguen el **orden pedagógico** del catálogo interno del equipo (no publicado en GitHub). La documentación pública del lenguaje está en **[JASBOOTSTUDIO](https://github.com/JASBOOTSTUDIOS/JASBOOTSTUDIO)**.
 

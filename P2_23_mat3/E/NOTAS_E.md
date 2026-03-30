@@ -1,25 +1,50 @@
-# P2_23_mat3 — notas E
+# P2_23_mat3 — Notas E (errores / límites)
 
-## Compilación (`jbc` debe fallar)
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-| Archivo | Qué prueba |
-|---------|------------|
-| `e_cu_p23_mat3_mul_vec3_arity.jasb` | `mat3_mul_vec3` con **2** argumentos. |
-| `e_cu_p23_mat3_mul_arity.jasb` | `mat3_mul` con **2** argumentos. |
-| `e_cu_p23_mat3_mul_vec3_no_id.jasb` | Tercer argumento **`vec3(...)`** en lugar de identificador. |
-| `e_cu_p23_mat3_mul_no_id.jasb` | Segundo argumento **miembro** (`mizq.e1`), no `mat3` identificador. |
 
-Comprobar aridad y no-id (PowerShell, desde la raíz del repo):
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-```powershell
-$e = @(
-  "tests\P2_23_mat3\E\e_cu_p23_mat3_mul_vec3_arity.jasb",
-  "tests\P2_23_mat3\E\e_cu_p23_mat3_mul_arity.jasb",
-  "tests\P2_23_mat3\E\e_cu_p23_mat3_mul_vec3_no_id.jasb",
-  "tests\P2_23_mat3\E\e_cu_p23_mat3_mul_no_id.jasb"
-)
-foreach ($f in $e) {
-  & .\sdk-dependiente\jas-compiler-c\bin\jbc.exe (Join-Path $PWD $f) -o $env:TEMP\p23e.jbo 2>&1 | Out-Null
-  if ($LASTEXITCODE -eq 0) { Write-Host "FALLO: compilo (no deberia): $f" }
-}
-```
+---
+
+## `e_cu_p23_mat3_mul_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat3_mul con 2 argumentos (falta derecha).
+  - Esperado: jbc termina con codigo != 0 (error de aridad).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p23_mat3_mul_arity.jasb`](./e_cu_p23_mat3_mul_arity.jasb).
+
+---
+
+## `e_cu_p23_mat3_mul_no_id.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat3_mul exige tres mat3 identificador; miembro no vale.
+  - Esperado: jbc termina con codigo != 0 (error semantico: mizq.e1 no es identificador mat3).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p23_mat3_mul_no_id.jasb`](./e_cu_p23_mat3_mul_no_id.jasb).
+
+---
+
+## `e_cu_p23_mat3_mul_vec3_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat3_mul_vec3 con solo 2 argumentos.
+  - Esperado: jbc termina con codigo != 0 (error de aridad); no debe generarse .jbo valido.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p23_mat3_mul_vec3_arity.jasb`](./e_cu_p23_mat3_mul_vec3_arity.jasb).
+
+---
+
+## `e_cu_p23_mat3_mul_vec3_no_id.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat3_mul_vec3 exige identificador en el vector; no vec3(...).
+  - Esperado: jbc termina con codigo != 0 (error semantico: no vec3(...) como 3er argumento).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p23_mat3_mul_vec3_no_id.jasb`](./e_cu_p23_mat3_mul_vec3_no_id.jasb).

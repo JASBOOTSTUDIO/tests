@@ -1,17 +1,33 @@
-# S — Estres nuevas instrucciones terminal
+# P0_10_io_inmediato_consola — Notas S (estrés / integración)
 
-## Casos incluidos
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-- `s_estres_ingreso_inmediato_polling.jasb`: 15k lecturas no bloqueantes.
-- `s_estres_limpiar_consola_repetido.jasb`: 120 limpiezas ANSI consecutivas.
-- `s_estres_mixto_loop_terminal.jasb`: loop tipo juego (clear + ventana de captura inmediata).
 
-## Validacion sugerida
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-```powershell
-cd tests/P0_10_io_inmediato_consola/S
-.\s_repeticion_compile_run.ps1
-```
+---
 
-El objetivo principal es detectar cuelgues, validaciones IR rotas por opcode nuevo y regresiones de rendimiento en polling.
+## `s_estres_ingreso_inmediato_polling.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera:** *(ninguno; la intención de estrés suele estar en el nombre `s_estres_`…)*
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_ingreso_inmediato_polling.jasb`](./s_estres_ingreso_inmediato_polling.jasb).
 
+---
+
+## `s_estres_limpiar_consola_repetido.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera:** *(ninguno; la intención de estrés suele estar en el nombre `s_estres_`…)*
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_limpiar_consola_repetido.jasb`](./s_estres_limpiar_consola_repetido.jasb).
+
+---
+
+## `s_estres_mixto_loop_terminal.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera:** *(ninguno; la intención de estrés suele estar en el nombre `s_estres_`…)*
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_mixto_loop_terminal.jasb`](./s_estres_mixto_loop_terminal.jasb).

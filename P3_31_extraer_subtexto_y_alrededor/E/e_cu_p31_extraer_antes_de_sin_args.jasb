@@ -1,0 +1,6 @@
+# E: extraer_antes_de sin argumentos
+
+principal
+    texto t = extraer_antes_de()
+    imprimir t
+fin_principal

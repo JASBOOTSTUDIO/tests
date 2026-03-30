@@ -1,18 +1,24 @@
-# R — Rendimiento (`principal` / `fin_principal`), **jbc**
+# P0_01_principal_fin_principal — Notas R (regresión / válidos)
 
-## Archivos
+Los casos **R** son programas **válidos** para comprobar regresiones o escenarios exigentes. Deben compilar con `jbc` y ejecutarse con la VM según [EJECUCION.md](../../docs/EJECUCION.md).
 
-- **`r_baseline_minimo.jasb`**: cuerpo principal vacío. Sirve como referencia de coste mínimo de compilación + ejecución (`jbc -e`).
-- **`r_bucle_imprimir.jasb`**: `principal` con `mientras` que incrementa un contador hasta un tope y luego `imprimir` del valor final.
 
-## Medición registrada (una máquina, Windows)
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-- Programa: `r_bucle_imprimir.jasb` con tope **50 000** iteraciones.
-- Comando: `Measure-Command { jbc.exe …\r_bucle_imprimir.jasb -e }`.
-- Resultado aproximado: **~112 ms** (solo como orden de magnitud local).
+---
 
-Para estrés con más iteraciones, aumentar el literal en `mientras i < …` (p. ej. 200 000 o 500 000) y volver a medir; el coste crece con el trabajo dentro del `principal`, no con el envoltorio en sí.
+## `r_baseline_minimo.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_baseline_minimo.jasb`](./r_baseline_minimo.jasb).
 
-## Alcance del test R respecto al checklist
+---
 
-El checklist marca **R** para esta fila porque el programa real vive dentro de `principal`; el coste dominante aquí es el bucle y la VM, no el par de palabras clave.
+## `r_bucle_imprimir.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_bucle_imprimir.jasb`](./r_bucle_imprimir.jasb).

@@ -1,7 +1,16 @@
-# S — Estrés condicionales (P06)
+# P0_06_condicionales_sino_cuando — Notas S (estrés / integración)
 
-- **`s_produccion_arbol_si_cuando.jasb`**: mezcla **si / sino si** con un bloque **cuando / sino / fin_cuando** por iteración (2,5k vueltas). Salida de referencia: **8049**.
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-## Integración
 
-`tests/P0_estres_produccion_P01_P09_integracion/`.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `s_produccion_arbol_si_cuando.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: si / sino si / cascada + bloque cuando independiente por vuelta (reglas + banderas).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_arbol_si_cuando.jasb`](./s_produccion_arbol_si_cuando.jasb).

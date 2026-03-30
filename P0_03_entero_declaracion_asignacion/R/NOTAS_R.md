@@ -1,6 +1,24 @@
-# R — Programas válidos (`entero`, `=`), **jbc**
+# P0_03_entero_declaracion_asignacion — Notas R (regresión / válidos)
 
-| Archivo | Qué ejercita | Salida esperada (`jbc -e`) |
-|---------|----------------|----------------------------|
-| `r_ok_basico.jasb` | Inicialización, declaración sin valor y asignación después, suma en inicialización, reasignación con `0 - 1` | `13` (c = a + b con a = 10, b = 3), luego `-1`. |
-| `r_muchos_incrementos.jasb` | Bucle `mientras` con muchas reasignaciones `x = x + 7` | Una línea: `140000` (20 000 iteraciones × 7). Comprueba asignación reiterada sin depender aún de precedencia `*`/`+` (P0 #4). |
+Los casos **R** son programas **válidos** para comprobar regresiones o escenarios exigentes. Deben compilar con `jbc` y ejecutarse con la VM según [EJECUCION.md](../../docs/EJECUCION.md).
+
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `r_muchos_incrementos.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_muchos_incrementos.jasb`](./r_muchos_incrementos.jasb).
+
+---
+
+## `r_ok_basico.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_ok_basico.jasb`](./r_ok_basico.jasb).

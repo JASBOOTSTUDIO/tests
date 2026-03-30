@@ -1,13 +1,34 @@
-# S — Estrés aritmética entera (P04)
+# P0_04_aritmetica_enteros — Notas S (estrés / integración)
 
-## Archivos
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-| Archivo | Notas |
-|---------|--------|
-| `s_produccion_hotpath_aritmetica.jasb` | **~60k** vueltas con `+ - * / %` combinados; útil como núcleo caliente tipo batch. |
-| `s_reasignacion_variable_no_declarada.jasb` | Caso de error semántico (no es estrés de producción “válido”; se mantiene por historial). |
-| `s_uso_variable_no_declarada.jasb` | Ídem. |
 
-## Integración
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-Ver `tests/P0_estres_produccion_P01_P09_integracion/` para pipeline que encadena P01–P09.
+---
+
+## `s_produccion_hotpath_aritmetica.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: nucleo aritmetico con % / * + - en serie larga (enteros).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_hotpath_aritmetica.jasb`](./s_produccion_hotpath_aritmetica.jasb).
+
+---
+
+## `s_reasignacion_variable_no_declarada.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera:** *(ninguno; la intención de estrés suele estar en el nombre `s_estres_`…)*
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_reasignacion_variable_no_declarada.jasb`](./s_reasignacion_variable_no_declarada.jasb).
+
+---
+
+## `s_uso_variable_no_declarada.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera:** *(ninguno; la intención de estrés suele estar en el nombre `s_estres_`…)*
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_uso_variable_no_declarada.jasb`](./s_uso_variable_no_declarada.jasb).

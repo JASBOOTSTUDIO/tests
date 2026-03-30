@@ -1,13 +1,17 @@
-# P2_26 — notas S
+# P2_26_operadores_asignacion_y_dobles — Notas S (estrés / integración)
 
-| Archivo | Esperado |
-|---------|----------|
-| `s_estres_p26_bucle_mas_igual.jasb` | Una línea: `967978000` (suma de `0` a `43999`). Compilación y ejecución OK. |
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-La cota `i < 44000` evita que la suma supere `10^9` y active el formateo como timestamp en `OP_IMPRIMIR` de la VM (`vm_escribir_si_timestamp` en `vm.c`).
 
-```powershell
-$jb = "$env:TEMP\p26s.jbo"
-& .\sdk-dependiente\jas-compiler-c\bin\jbc.exe tests\P2_26_operadores_asignacion_y_dobles\S\s_estres_p26_bucle_mas_igual.jasb -o $jb
-& .\sdk-dependiente\jasboot-ir\bin\jasboot-ir-vm.exe $jb
-```
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `s_estres_p26_bucle_mas_igual.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - S: muchas iteraciones con += (presion ligera de asignacion compuesta).
+  - La suma 0..(n-1) debe quedar < 1e9: imprimir entero grande en VM puede mostrarse como fecha Unix.
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_p26_bucle_mas_igual.jasb`](./s_estres_p26_bucle_mas_igual.jasb).

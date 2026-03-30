@@ -1,71 +1,152 @@
-# `r_flotante_comparaciones.jasb` — salida esperada
+# P1_15_flotante — Notas R (regresión / válidos)
 
-En el propio `.jasb`, cada `si` lleva un comentario al final de línea (`# -> 0/1`) con el resultado esperado.
+Los casos **R** son programas **válidos** para comprobar regresiones o escenarios exigentes. Deben compilar con `jbc` y ejecutarse con la VM según [EJECUCION.md](../../docs/EJECUCION.md).
 
-Cada línea de salida es lo que imprime **un** `imprimir` (entero `1` o `0`), en orden de aparición en el programa.
 
-## Resumen por bloque
-
-| Bloque | Líneas | Patrón esperado (sin espacios) | Idea |
-|--------|--------|--------------------------------|------|
-| 1 Simetría | 12 | `111111000000` | Seis condiciones verdaderas y las mismas seis con rama invertida. |
-| 2 Reflexividad | 6 | `100110` | `==`, `<=`, `>=` ciertos; `<`, `>`, `!=` falsos sobre el mismo `u`. |
-| 3 Negativos | 6 | `110001` | `-5 < -2`, `>`, `!=` ciertos; `<=` / `>=` cruzados y `==` falsos. |
-| 4 Cero | 6 | `111111` | Cero vs copia, epsilon, y signos alrededor de 0. |
-| 5 Literales | 4 | `1111` | Literal a la izquierda de `<`, `>`, `==`. |
-| 6 Falsos | 6 | `000000` | Comparaciones imposibles con `x`/`flotante_y`/`flotante_z`. |
-
-**Total: 40 líneas** de salida.
-
-## Transcripción completa (40 dígitos)
-
-```
-1111110000001001101100011111111111000000
-```
-
-## Bloque 3, detalle
-
-- `neg_a < neg_b`, `neg_b > neg_a`, `neg_a != neg_b` → **1**
-- `neg_b <= neg_a` → `-2 <= -5` → **0**
-- `neg_a >= neg_b` → `-5 >= -2` → **0**
-- `neg_a == neg_b` → **0**
-
-## Bloque 6, detalle
-
-- `flotante_z < x` con ambos `1.5` → **falso** → `0`
-
-Si algo difiere, revisar `OP_CMP_*_FLT`, promoción entero→flotante y literales en el compilador.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
 ---
 
-## `usar` módulos (P1_14) + `flotante` y condicionales
-
-Biblioteca compartida: `m_flotante_usar.jasb` (sin `principal`). Exporta con `enviar`:
-
-- `clamp_pos(x)`: si `x < 0.0` retorna `0.0`; si no, `x`.
-- `iva_de(base)`: si `base < 0.0` retorna `0.0`; si no, `base * 0.21`.
-- `max_fl(u, v)`: si `u >= v` retorna `u`; si no, `v`.
-
-Los parámetros no pueden llamarse `a` ni `b` (reservadas).
-
-| Programa | Qué ejercita | Salida esperada (`jbc -e`, una línea por `imprimir_flotante`) |
-|----------|----------------|------------------------------------------------------------------|
-| `r_usar_flotante_todas.jasb` | `usar todas de "m_flotante_usar.jasb"`; `si` en main con flotantes | `0.0000`, `12.0000`, `2.5200`, `2.2500` |
-| `r_usar_flotante_nominal.jasb` | `usar { clamp_pos, iva_de } de …`; `si` sobre `entero` | `0.0000`, `4.2000`, `0.0000`, `7.0000` |
-| `r_usar_flotante_bucle_cond.jasb` | `usar { max_fl } de …`; bucle + `si`/`sino` | `24.5000` |
-
-La VM debe aceptar opcodes `OP_CMP_*_FLT` (`0x36`, `0x37`, `0x3C`–`0x3E`). Si `jbc -e` falla con *Invalid opcode: 0x3D* al validar el `.jbo`, recompilar `jasboot-ir-vm` desde `sdk-dependiente/jasboot-ir` o ejecutar con un `jasboot-ir-vm.exe` actualizado (no una copia antigua de `jasboot-ir-vm-trace` desalineada con `ir_format.h`).
+## `m_flotante_usar.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`m_flotante_usar.jasb`](./m_flotante_usar.jasb).
 
 ---
 
-## `decimal(flotante, entero)` → `texto`
+## `r_decimal_formato.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - decimal(flotante, entero): retorna texto con N digitos fraccionarios (redondeo como printf %.*f).
+  - VM: OP_STR_FLOTANTE_PREC; precision 0..20 (segundo arg literal o expresion entera).
+  - Salida esperada (tres lineas imprimir + interpolacion):
+  - 3.14
+  - 3.1416
+  - Pi~3.1
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_decimal_formato.jasb`](./r_decimal_formato.jasb).
 
-Formatea un flotante con **N dígitos después del punto** (redondeo como `printf` `%.*f`). El segundo argumento puede ser literal (`decimal(x, 2)`) o expresión entera. Precisión efectiva **0..20** (valores fuera de rango se recortan).
+---
 
-Uso típico: `imprimir "${decimal(num, 1)}"` o `texto s = decimal(num, 2)`.
+## `r_division_cero_flotante.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Contrato VM: division flotante por 0.0 no aborta; el resultado es 0 (no NaN IEEE).
+  - espera: 0.0000
+  - Ver tambien E/NOTAS_E.md
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_division_cero_flotante.jasb`](./r_division_cero_flotante.jasb).
 
-| Archivo | Salida esperada (`jbc -e`) |
-|---------|----------------------------|
-| `r_decimal_formato.jasb` | `3.14` / `3.1416` / `Pi~3.1` |
+---
 
-**Nota:** `5.99` con **1** decimal da `6.0` (redondeo estándar), no `5.9`. Para un dígito “tipo truncado” haría falta otra primitiva.
+## `r_estres_suma_flotantes.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Estres: muchas sumas en flotante (5000 iteraciones, +1.0 por vuelta).
+  - espera: 5000.0000
+  - Si el resultado se desvia, revisar redondeo float32 o optimizaciones de la VM.
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_estres_suma_flotantes.jasb`](./r_estres_suma_flotantes.jasb).
+
+---
+
+## `r_flotante_aritmetica.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Aritmetica basica en flotante: + - * / y literales.
+  - Salida esperada (orden):
+  - 3.2500  (fa + fb = 1.25 + 2.0)
+  - linea de texto con la suma interpolada (mismo valor)
+  - 0.7500  (fb - fa)
+  - linea texto resta
+  - 5.0000  (fa * 4.0)
+  - linea texto multiplicacion
+  - 0.5000  (fb / 4.0)
+  - linea texto division
+  - La VM imprime flotantes con 4 decimales; las lineas con imprimir "\n..." dependen del formato de texto.
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_flotante_aritmetica.jasb`](./r_flotante_aritmetica.jasb).
+
+---
+
+## `r_flotante_comparaciones.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Comparadores flotantes: < > == != <= >= con variables, negativos, cero y literales a la izquierda.
+  - Transcripcion completa esperada (40 digitos, uno por cada imprimir): ver NOTAS_R.md en esta carpeta.
+  - Resumen: bloque1 doce lineas 111111000000; bloque2 100110; bloque3 110001; bloque4 111111; bloque5 1111; bloque6 000000.
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_flotante_comparaciones.jasb`](./r_flotante_comparaciones.jasb).
+
+---
+
+## `r_flotante_menos_unario.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Menos unario sobre flotante: 0.0 - p.
+  - espera: -3.2500
+  - esperado: -3.2500
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_flotante_menos_unario.jasb`](./r_flotante_menos_unario.jasb).
+
+---
+
+## `r_flotante_mezcla_entero.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Promocion entero -> flotante en expresiones mixtas.
+  - espera linea 1: 5.5000  (u = 2 + 3.5)
+  - espera linea 2: 6.0000  (v = 10.0 - 4)
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_flotante_mezcla_entero.jasb`](./r_flotante_mezcla_entero.jasb).
+
+---
+
+## `r_usar_flotante_bucle_cond.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Bucle + `si`/`sino` en el principal llamando `max_fl` importado (carga ligera, regresion P14+P15).
+  - acc = suma por ramas (ver NOTAS_R.md): aritmetica exacta 24.5; VM float32 suele mostrar 24.5000.
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_flotante_bucle_cond.jasb`](./r_usar_flotante_bucle_cond.jasb).
+
+---
+
+## `r_usar_flotante_nominal.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Import nominal `usar { clamp_pos, iva_de } de` (sin max_fl). Condicional en main sobre entero; modulo sigue usando `si` en flotante.
+  - Salida esperada:
+  - 0.0000   iva_de(-5.0)
+  - 4.2000   iva_de(20.0)
+  - 0.0000   clamp_pos(-0.25)
+  - 7.0000   rama si (entero k > 2) elige suma de literales
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_flotante_nominal.jasb`](./r_usar_flotante_nominal.jasb).
+
+---
+
+## `r_usar_flotante_todas.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera en el `.jasb`:**
+  - P1_14 usar + P1_15 flotante: `usar todas de` y llamadas a funciones importadas.
+  - El modulo usa `si`/`sino` en su interior; aqui el principal tambien ramifica antes de imprimir.
+  - Salida esperada (4 lineas imprimir_flotante):
+  - 0.0000   clamp_pos(-3.5)
+  - 12.0000  clamp_pos(12.0)
+  - 2.5200   iva_de(12.0)
+  - 2.2500   max_fl(1.5, 2.25)
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_flotante_todas.jasb`](./r_usar_flotante_todas.jasb).

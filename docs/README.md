@@ -2,7 +2,8 @@
 
 | Documento | Contenido |
 |-----------|-----------|
-| [CONVENTIONES.md](CONVENTIONES.md) | Qué significan **E/**, **R/**, **S/**, prioridades P0–P2 y carpetas especiales. |
+| [CONVENTIONES.md](CONVENTIONES.md) | Qué significan **E/**, **R/**, **S/**, prioridades P0–P3 y carpetas especiales. |
+| [GUIA_NOTAS_E_R_S.md](GUIA_NOTAS_E_R_S.md) | Cómo redactar **NOTAS_E** / **NOTAS_R** / **NOTAS_S** por caso de prueba; estado de la suite y ejemplos (P3_30, P3_31). |
 | [EJECUCION.md](EJECUCION.md) | Cómo compilar y ejecutar con **jbc** y la VM; rutas y stdin. |
 | [INDICE_BATERIAS.md](INDICE_BATERIAS.md) | Listado de todas las carpetas de prueba con enlace y descripción breve. |
 

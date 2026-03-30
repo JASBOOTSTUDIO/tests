@@ -1,35 +1,96 @@
-# P2_22_mat4 — notas E
+# P2_22_mat4 — Notas E (errores / límites)
 
-## Compilación (`jbc` debe fallar)
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-| Archivo | Qué prueba |
-|---------|------------|
-| `e_cu_p22_mat4_mul_vec4_arity.jasb` | `mat4_mul_vec4` con **2** argumentos. |
-| `e_cu_p22_mat4_mul_arity.jasb` | `mat4_mul` con **2** argumentos. |
-| `e_cu_p22_mat4_identidad_arity.jasb` | `mat4_identidad` **sin** argumentos. |
-| `e_cu_p22_mat4_transpuesta_arity.jasb` | `mat4_transpuesta` con **1** argumento. |
-| `e_cu_p22_mat4_inversa_arity.jasb` | `mat4_inversa` con **1** argumento. |
-| `e_cu_p22_mat4_mul_vec4_no_id.jasb` | `mat4_mul_vec4` con tercer argumento **`vec4(...)`** (debe ser **identificador**). |
-| `e_cu_p22_mat4_mul_no_id.jasb` | `mat4_mul` con segundo argumento **miembro** (`a.e1`), no matriz identificador. |
 
-## Ejecución (compila; `jb` / VM deben fallar)
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-| Archivo | Qué prueba |
-|---------|------------|
-| `e_cu_p22_mat4_inversa_singular.jasb` | `mat4_inversa` sobre matriz **singular** (primera fila nula). Mensaje en stderr y **código de salida 1**. |
+---
 
-Comprobar aridad (PowerShell, desde la raíz del repo):
+## `e_cu_p22_mat4_identidad_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_identidad sin argumentos.
+  - Esperado: jbc codigo != 0 (aridad incorrecta).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_identidad_arity.jasb`](./e_cu_p22_mat4_identidad_arity.jasb).
 
-```powershell
-Get-ChildItem tests\P2_22_mat4\E\e_cu_p22_mat4_*arity.jasb | ForEach-Object {
-  & .\sdk-dependiente\jas-compiler-c\bin\jbc.exe $_.FullName -o $env:TEMP\p22e.jbo 2>&1 | Out-Null
-  if ($LASTEXITCODE -eq 0) { Write-Host "FALLO: compilo (no deberia): $($_.Name)" }
-}
-```
+---
 
-Singular: `jbc` OK y ejecución con código ≠ 0. Con **`jbc -e`** (o `run-jasb`), el propio **jbc** elige la VM más reciente entre `jasboot-ir-vm.exe` y `jasboot-ir-vm-trace.exe` y, si la VM termina con código **1**, imprime un resumen en stderr además del mensaje de la VM (`mat4_inversa: matriz singular...`).
+## `e_cu_p22_mat4_inversa_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_inversa con un solo argumento.
+  - Esperado: jbc codigo != 0 (aridad incorrecta).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_inversa_arity.jasb`](./e_cu_p22_mat4_inversa_arity.jasb).
 
-```powershell
-& .\sdk-dependiente\jas-compiler-c\bin\jbc.exe tests\P2_22_mat4\E\e_cu_p22_mat4_inversa_singular.jasb -o $env:TEMP\p22sing.jbo -e
-# Debe: stderr de la VM + linea jbc (-e); codigo de salida != 0; sin imprimir no_deberia
-```
+---
+
+## `e_cu_p22_mat4_inversa_singular.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E (ejecucion): matriz singular — compila; la VM debe terminar con codigo != 0.
+  - Primera fila de la identidad anulada => determinante 0.
+  - Esperado: jbc compila OK; jb / VM codigo salida != 0; stderr con mensaje de matriz singular;
+  - no debe imprimirse la linea no_deberia.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_inversa_singular.jasb`](./e_cu_p22_mat4_inversa_singular.jasb).
+
+---
+
+## `e_cu_p22_mat4_mul_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_mul con 2 argumentos (falta matR).
+  - Esperado: jbc codigo != 0 (aridad incorrecta).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_mul_arity.jasb`](./e_cu_p22_mat4_mul_arity.jasb).
+
+---
+
+## `e_cu_p22_mat4_mul_no_id.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_mul exige tres identificadores mat4; miembro (.e*) no vale como matriz.
+  - Esperado: jbc codigo != 0 (error semantico).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_mul_no_id.jasb`](./e_cu_p22_mat4_mul_no_id.jasb).
+
+---
+
+## `e_cu_p22_mat4_mul_vec4_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_mul_vec4 con solo 2 argumentos (falta vec).
+  - Esperado: jbc codigo != 0 (aridad incorrecta).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_mul_vec4_arity.jasb`](./e_cu_p22_mat4_mul_vec4_arity.jasb).
+
+---
+
+## `e_cu_p22_mat4_mul_vec4_no_id.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_mul_vec4 exige identificadores; el tercer argumento no puede ser vec4(...).
+  - Esperado: jbc codigo != 0 (error semantico).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_mul_vec4_no_id.jasb`](./e_cu_p22_mat4_mul_vec4_no_id.jasb).
+
+---
+
+## `e_cu_p22_mat4_transpuesta_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: mat4_transpuesta con un solo argumento.
+  - Esperado: jbc codigo != 0 (aridad incorrecta).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p22_mat4_transpuesta_arity.jasb`](./e_cu_p22_mat4_transpuesta_arity.jasb).

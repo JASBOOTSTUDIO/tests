@@ -1,0 +1,6 @@
+# E: extraer_antes_de un argumento
+
+principal
+    texto t = extraer_antes_de("solo")
+    imprimir t
+fin_principal

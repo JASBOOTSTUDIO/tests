@@ -1,11 +1,16 @@
-# S — `imprimir` (estrés)
+# P0_02_imprimir_literal_expresion — Notas S (estrés / integración)
 
-En el catálogo, la fila P0 #2 **no** marca columna **S**. Aquí hay un script **opcional** por paralelismo con P0 #1:
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-- **`s_repeticion_compile_run.ps1`**: N ciclos de `jbc -e` sobre `R/r_ok_literal_expresion_interpolacion.jasb` (120 por defecto).
 
-Sirve para ejercitar compilación + VM + salida por `imprimir` repetidas veces, no para nuevos opcodes.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-## Producción (carga pesada)
+---
 
-- **`s_produccion_tormenta_imprimir.jasb`**: miles de `imprimir "${idx}"` seguidos (estrés de I/O). Suite global: `tests/P0_estres_produccion_P01_P09_integracion/S/s_repeticion_todas_producciones_P01_P09.ps1`.
+## `s_produccion_tormenta_imprimir.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: muchisimos imprimir con literal interpolado (presion lexer/imprimir/VM I/O).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_tormenta_imprimir.jasb`](./s_produccion_tormenta_imprimir.jasb).
