@@ -51,6 +51,12 @@ Cada fila enlaza al `README.md` de la batería cuando existe. Las descripciones 
 | [P2_28_listas_obtener_agregar](../P2_28_listas_obtener_agregar/README.md) | `mem_lista_*`, índices, estrés. |
 | [P2_29_mapa_crear_poner_obtener](../P2_29_mapa_crear_poner_obtener/README.md) | `mapa_crear`/`poner`/`obtener`, `intentar`. |
 
+## P3 — Cadenas y utilidades de texto
+
+| Carpeta | Enfoque |
+|---------|---------|
+| [P3_30_cadenas_utilidades](../P3_30_cadenas_utilidades/README.md) | APIs de texto: `concatenar` (2), `longitud`/`longitud_texto` (1), `dividir`/`dividir_texto` (2: texto y separador), `minusculas`/`str_minusculas` (1), `copiar_texto`/`str_copiar` (1). **E/** aridad inválida y mensajes claros en `jbc`; **R/** alias y caminos válidos; **S/** concatenación masiva + `dividir_texto`. |
+
 ## Estrés y demos adicionales
 
 | Carpeta | Enfoque |
