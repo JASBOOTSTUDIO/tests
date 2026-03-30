@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/jasboot-icon.png" alt="Jasboot — logo del lenguaje" width="140" height="140">
+</p>
+
 # tests — Suite Jasboot
 
 Repositorio de **fuentes de prueba** del lenguaje **Jasboot** (`.jasb`) y su **documentación** (`.md`). Aquí se agrupan regresiones, casos de error, rendimiento y estrés que validan el compilador **jbc** y la máquina virtual **jasboot-ir-vm**.
@@ -12,6 +16,7 @@ Repositorio de **fuentes de prueba** del lenguaje **Jasboot** (`.jasb`) y su **d
 |------|----------|
 | **`.jasb`** | Programas de prueba: correctos, erróneos o de carga. |
 | **`.md`** | README por batería, notas E/R/S, guías del repo (`docs/`). |
+| **`assets/jasboot-icon.png`** | Logo del lenguaje (única imagen versionada; mismo archivo que en el SDK). |
 | **Otros** | **No** se versionan: `.jbo`, `.exe`, scripts `.ps1`/`.cmd`, volcados `.txt`, logs, etc. (ver [`.gitignore`](.gitignore)). |
 
 Así el historial se mantiene **ligero** y alineado con la regla: *solo lo necesario para describir y ejecutar las pruebas desde fuente*.
