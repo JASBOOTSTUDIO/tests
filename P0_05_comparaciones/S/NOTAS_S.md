@@ -1,7 +1,16 @@
-# S — Estrés comparaciones (P05)
+# P0_05_comparaciones — Notas S (estrés / integración)
 
-- **`s_produccion_matriz_comparaciones.jasb`**: bucle largo donde cada vuelta recorre **== != < > <= >=** y expresiones con **`y` / `o` / `no`** (patrón reglas + flags). Última salida de referencia: **83767** (regresión si cambia con el mismo `jbc`).
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-## Integración
 
-`tests/P0_estres_produccion_P01_P09_integracion/S/s_repeticion_todas_producciones_P01_P09.ps1`.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `s_produccion_matriz_comparaciones.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: todas las formas == != < > <= >= en ramas calientes repetidas.
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_matriz_comparaciones.jasb`](./s_produccion_matriz_comparaciones.jasb).

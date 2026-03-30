@@ -1,8 +1,16 @@
-# S — Estrés
+# P0_09_texto_literal_interpolacion — Notas S (estrés / integración)
 
-Script `s_repeticion_compile_run.ps1`: repite compilación y ejecución (`jbc -e`) del programa R de interpolación para comprobar estabilidad del compilador.
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-## Producción (P09)
 
-- **`s_produccion_interp_multihueco.jasb`**: muchas líneas con varias interpolaciones por literal (`seq`, `etiqueta`, expresión) — patrón logs correlacionados.
-- Integración completa: `tests/P0_estres_produccion_P01_P09_integracion/S/s_integracion_catalogo_P01_P09.jasb`.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `s_produccion_interp_multihueco.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: texto + literales con varias interpolaciones por linea (logs / correlativos).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_interp_multihueco.jasb`](./s_produccion_interp_multihueco.jasb).

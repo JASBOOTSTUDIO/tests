@@ -56,6 +56,7 @@ Cada fila enlaza al `README.md` de la batería cuando existe. Las descripciones 
 | Carpeta | Enfoque |
 |---------|---------|
 | [P3_30_cadenas_utilidades](../P3_30_cadenas_utilidades/README.md) | APIs de texto: `concatenar` (2), `longitud`/`longitud_texto` (1), `dividir`/`dividir_texto` (2: texto y separador), `minusculas`/`str_minusculas` (1), `copiar_texto`/`str_copiar` (1). **E/** aridad inválida y mensajes claros en `jbc`; **R/** alias y caminos válidos; **S/** concatenación masiva + `dividir_texto`. |
+| [P3_31_extraer_subtexto_y_alrededor](../P3_31_extraer_subtexto_y_alrededor/README.md) | `extraer_subtexto` (2–3 args), `extraer_antes_de` / `extraer_despues_de` (2). **E/** aridad; **R/** subcadena y patrones; **S/** bucle sobre cadena ~5k caracteres. |
 
 ## Estrés y demos adicionales
 

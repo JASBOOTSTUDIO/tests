@@ -1,16 +1,32 @@
-# P2_24_trig_exp_log — notas R
+# P2_24_trig_exp_log — Notas R (regresión / válidos)
 
-Ejecutar: `.\bin\jb.cmd tests\P2_24_trig_exp_log\R\<archivo>.jasb`
+Los casos **R** son programas **válidos** para comprobar regresiones o escenarios exigentes. Deben compilar con `jbc` y ejecutarse con la VM según [EJECUCION.md](../../docs/EJECUCION.md).
 
-## `r_cu_p24_tabla_valores.jasb`
 
-Salida en orden (cada valor seguido de linea vacia por `imprimir ""`), float32 típico:
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-`0`, `1`, `0`, `1`, `-0` (o `-0.0000`), `1`, `0`, `2`, `0`, `1.5708` — es decir  
-`sin(0)`, `cos(0)`, `tan(0)`, `sin(pi/2)`, `cos(pi/2)`, `exp(0)`, `log(1)`, `log10(100)`, `atan2(0,1)`, `atan2(1,0)`.
-
-Recalibrar con `jb.cmd` si el runtime cambia.
+---
 
 ## `r_cu_p24_arcotangente2_alias.jasb`
+- **Convención de nombre:** Prefijo **`r_cu_`**: regresión **curada** (salida suele estar descrita en comentarios).
+- **Comentarios de cabecera en el `.jasb`:**
+  - R: arcotangente2 es alias de atan2 (mismos argumentos y resultado).
+  - Esperado (jb): 1.5708, vacio, 1.5708, vacio.
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_cu_p24_arcotangente2_alias.jasb`](./r_cu_p24_arcotangente2_alias.jasb).
 
-`atan2(y,x)` y `arcotangente2(y,x)` con los mismos argumentos deben dar **la misma** secuencia de dos flotantes (dos bloques idénticos separados por lineas vacias).
+---
+
+## `r_cu_p24_tabla_valores.jasb`
+- **Convención de nombre:** Prefijo **`r_cu_`**: regresión **curada** (salida suele estar descrita en comentarios).
+- **Comentarios de cabecera en el `.jasb`:**
+  - R: tabla de referencia trig / exp / log (radianes).
+  - Esperado (jb; cada valor y luego linea vacia):
+  - 0 1 0 | sin(0) cos(0) tan(0)
+  - 1 -0.0000 | sin(pi/2) cos(pi/2) (float32; el coseno puede verse como -0)
+  - 1 0 2 | exp(0) log(1) log10(100)
+  - 0 1.5708 | atan2(0,1) atan2(1,0)
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_cu_p24_tabla_valores.jasb`](./r_cu_p24_tabla_valores.jasb).

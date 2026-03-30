@@ -1,33 +1,150 @@
-# E — funciones flecha (errores)
+# P1_12_funciones_flecha — Notas E (errores / límites)
 
-Convención: **`eN.jasb`** (`e1`, `e2`, …). Cada archivo **debe fallar** compilación o codegen. La matriz cubre IIFE, `macro`, parámetros, bloques `{ }` y arity en parser vs codegen.
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-Cada `.jasb` incluye al inicio **comentarios `//`**: título del caso, **qué se espera** (fallo y mensaje aproximado) y **qué se mide** (regla o fase del compilador).
 
-| Archivo | Qué provoca el fallo (resumen) | Fase típica |
-|---------|--------------------------------|-------------|
-| **e1** | IIFE: más argumentos que parámetros `((x)=>…)(1,2)` | Parser (mensaje *cantidad de argumentos*) |
-| **e2** | IIFE: menos argumentos que parámetros `((m,n)=>…)(1)` | Parser (mismo mensaje) |
-| **e3** | Cuerpo bloque `=> { …` con `)` en lugar de `}` | Sintaxis (mensaje explícito: falta `}` antes de `)`; bloque de flecha) |
-| **e4** | Parámetro nombre reservado `y` (conjunción) | Nombre inválido |
-| **e5** | Parámetro tipado con nombre reservado `si` | Nombre inválido |
-| **e6** | `macro` sin `=>` entre firma y cuerpo `(x) x + 1` | Sintaxis (mensaje explícito: debe ir `=>` antes del cuerpo) |
-| **e7** | `macro` sin paréntesis alrededor de parámetros `x => …` | Sintaxis (mensaje explícito: lista de parámetros entre `(` … `)`) |
-| **e8** | Lista de parámetros sin `(` de apertura: `(x => …)(1)` | Sintaxis |
-| **e9** | Paréntesis mal cerrados: `((x)=>x+1(1)` (falta `)` antes de la llamada) | Sintaxis |
-| **e10** | Doble coma en parámetros `((x,,y)=>…)` | Sintaxis |
-| **e11** | IIFE sin parámetros pero con un argumento `(()=>1)(1)` | Parser (arity) |
-| **e12** | IIFE sin parámetros pero con dos argumentos `(()=>1)(1,2)` | Parser (arity) |
-| **e13** | Tipo en lista de parámetros sin identificador `((entero)=>…)(1)` | Sintaxis |
-| **e14** | `macro` con lambda IIFE incompleta (falta cerrar `)`) | Sintaxis |
-| **e15** | Bloque con `retornar` pero `)` en lugar de `}` antes de cerrar | Sintaxis |
-| **e16** | Cuerpo vacío entre `=>` y `)` en IIFE `((x)=>)(1)` | Sintaxis (mensaje explícito: falta expresión o `{ ... }` antes del `)`) |
-| **e17** | Llamada a `macro` (lambda almacenada) con **demasiados** argumentos | Codegen (mensaje: parámetros vs argumentos; pista *sobran valores*) |
-| **e18** | Llamada a `macro` con **insuficientes** argumentos | Codegen (mensaje: parámetros vs argumentos; pista *faltan valores*) |
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-**Notas**
+---
 
-- Para **e1, e2, e11, e12** (arity en IIFE), el compilador muestra **dos marcas `^`**: una en el `(` de la lista de **parámetros** y otra en el `(` de la lista de **argumentos** de la llamada.
-- En **e1–e2, e11–e12** se usa asignación a `entero tmp` para forzar el análisis de la expresión completa (evita el fallo conocido de `imprimir ((x)=>…)(1,2)` en el parser).
-- **e17–e18** fallan en **codegen**, no en el mismo punto que la IIFE inline; documentan arity al invocar un nombre de macro.
-- No es posible listar *todos* los errores teóricos del lenguaje; esta batería es la cobertura **práctica** centrada en flechas y `macro`. Ampliar con nuevos `e19+` si aparecen regresiones.
+## `e1.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e1.jasb`](./e1.jasb).
+
+---
+
+## `e10.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e10.jasb`](./e10.jasb).
+
+---
+
+## `e11.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e11.jasb`](./e11.jasb).
+
+---
+
+## `e12.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e12.jasb`](./e12.jasb).
+
+---
+
+## `e13.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e13.jasb`](./e13.jasb).
+
+---
+
+## `e14.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e14.jasb`](./e14.jasb).
+
+---
+
+## `e15.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e15.jasb`](./e15.jasb).
+
+---
+
+## `e16.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e16.jasb`](./e16.jasb).
+
+---
+
+## `e17.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e17.jasb`](./e17.jasb).
+
+---
+
+## `e18.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e18.jasb`](./e18.jasb).
+
+---
+
+## `e2.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e2.jasb`](./e2.jasb).
+
+---
+
+## `e3.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e3.jasb`](./e3.jasb).
+
+---
+
+## `e4.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e4.jasb`](./e4.jasb).
+
+---
+
+## `e5.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e5.jasb`](./e5.jasb).
+
+---
+
+## `e6.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e6.jasb`](./e6.jasb).
+
+---
+
+## `e7.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e7.jasb`](./e7.jasb).
+
+---
+
+## `e8.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e8.jasb`](./e8.jasb).
+
+---
+
+## `e9.jasb`
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e9.jasb`](./e9.jasb).

@@ -1,22 +1,40 @@
-# P2_28_listas_obtener_agregar — notas E
+# P2_28_listas_obtener_agregar — Notas E (errores / límites)
 
-## Ejecución (compila; `jbc -e` / VM deben fallar)
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-| Archivo | Qué prueba |
-|---------|------------|
-| `e_cu_p28_mem_lista_obtener_indice_fuera_de_rango.jasb` | Un elemento; `mem_lista_obtener(buf, 99)`. Mensaje stderr y **código ≠ 0**. |
-| `e_cu_p28_corchetes_indice_fuera_de_rango.jasb` | `buf[3]` con un solo elemento. |
-| `e_cu_p28_obtener_lista_vacia.jasb` | Lista creada sin `agregar`; índice `0` con **tamano 0**. |
 
-**Nota:** un **id de lista inexistente** (handle inválido) sigue devolviendo **0** sin abortar; la comprobación aplica solo cuando la lista **existe** en JMN.
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-```powershell
-$jb = "$env:TEMP\p28e.jbo"
-$vm = ".\sdk-dependiente\jasboot-ir\bin\jasboot-ir-vm.exe"
-Get-ChildItem tests\P2_28_listas_obtener_agregar\E\e_cu_p28_*.jasb | ForEach-Object {
-  & .\sdk-dependiente\jas-compiler-c\bin\jbc.exe $_.FullName -o $jb 2>&1 | Out-Null
-  if ($LASTEXITCODE -ne 0) { Write-Host "FALLO: no compilo: $($_.Name)"; return }
-  & $vm $jb 2>&1 | Out-Null
-  if ($LASTEXITCODE -eq 0) { Write-Host "FALLO: VM exit 0: $($_.Name)" }
-}
-```
+---
+
+## `e_cu_p28_corchetes_indice_fuera_de_rango.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E (ejecución): buf[idx] con idx fuera de rango — misma VM que mem_lista_obtener.
+  - Esperado: código salida != 0; no imprimir no_deberia.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p28_corchetes_indice_fuera_de_rango.jasb`](./e_cu_p28_corchetes_indice_fuera_de_rango.jasb).
+
+---
+
+## `e_cu_p28_mem_lista_obtener_indice_fuera_de_rango.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E (ejecución): índice >= tamano en lista existente — compila; la VM debe terminar con código != 0.
+  - Esperado: jbc compila OK; stderr con mensaje "indice fuera de rango en lista";
+  - no debe imprimirse la línea no_deberia.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p28_mem_lista_obtener_indice_fuera_de_rango.jasb`](./e_cu_p28_mem_lista_obtener_indice_fuera_de_rango.jasb).
+
+---
+
+## `e_cu_p28_obtener_lista_vacia.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E (ejecución): obtener índice 0 en lista existente pero sin elementos (tamano 0).
+  - Esperado: código salida != 0.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p28_obtener_lista_vacia.jasb`](./e_cu_p28_obtener_lista_vacia.jasb).

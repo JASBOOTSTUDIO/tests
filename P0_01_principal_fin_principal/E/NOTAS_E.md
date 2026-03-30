@@ -1,16 +1,79 @@
-# E — Errores y límites (`principal` / `fin_principal`), **jbc**
+# P0_01_principal_fin_principal — Notas E (errores / límites)
 
-## Casos en esta carpeta
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-| Archivo | Intento | Resultado con **jbc** |
-|---------|---------|------------------------|
-| `e_sin_fin_principal.jasb` | Bloque abierto sin cierre | **Fallo compilación** (exit ≠ 0). Mensaje: *Parser error: … Se esperaba fin_principal*. |
-| `e_cierre_incorrecto.jasb` | `fin_funcion` en lugar de `fin_principal` | **Fallo compilación**. *Se esperaba fin_principal (Token: 'fin_funcion')*. |
-| `e_solo_fin_principal.jasb` | Solo la palabra `fin_principal` | **Fallo compilación** (desde mejora del parser): `fin_principal` sin `principal` previo. |
-| `e_doble_fin_principal.jasb` | Dos líneas `fin_principal` | **Fallo compilación** (el primer `fin_principal` ya es invalido sin `principal`). |
-| `e_sin_principal_solo_sentencia.jasb` | Sentencia sin bloque `principal` | **Compila y ejecuta**; imprime el literal. Comportamiento válido en **jbc**. |
-| `e_doble_bloque_principal.jasb` | Dos pares `principal`/`fin_principal` | **Compila y ejecuta**; ejecuta ambas partes en orden (A, B). Útil como caso *correcto* aunque el nombre lleve `e_`; documenta semántica, no un fallo. |
 
-## Nota sobre prefijos `e_`
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-Varios archivos de exploración usan el prefijo `e_` aun cuando **jbc** no los trata como error. La tabla anterior clasifica el resultado real; renombrar a `sintaxis_` o `comportamiento_` es opcional para evitar confusión.
+---
+
+## `e_archivo_vacio.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Este archivo esta vacio y no tiene bloque principal
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_archivo_vacio.jasb`](./e_archivo_vacio.jasb).
+
+---
+
+## `e_cierre_incorrecto.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cierre_incorrecto.jasb`](./e_cierre_incorrecto.jasb).
+
+---
+
+## `e_codigo_huerfano.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_codigo_huerfano.jasb`](./e_codigo_huerfano.jasb).
+
+---
+
+## `e_doble_bloque_principal.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_doble_bloque_principal.jasb`](./e_doble_bloque_principal.jasb).
+
+---
+
+## `e_doble_fin_principal.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_doble_fin_principal.jasb`](./e_doble_fin_principal.jasb).
+
+---
+
+## `e_sin_fin_principal.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_sin_fin_principal.jasb`](./e_sin_fin_principal.jasb).
+
+---
+
+## `e_sin_principal_solo_sentencia.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_sin_principal_solo_sentencia.jasb`](./e_sin_principal_solo_sentencia.jasb).
+
+---
+
+## `e_solo_fin_principal.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_solo_fin_principal.jasb`](./e_solo_fin_principal.jasb).

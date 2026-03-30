@@ -1,0 +1,29 @@
+# R: extraer_subtexto (2 y 3 args), extraer_antes_de, extraer_despues_de
+#
+# Salida esperada:
+#   cde
+#   (vacío)
+#   def
+#   (vacío)
+#   uno
+#   (vacío)
+#   valor
+#   (vacío)
+#   5
+
+principal
+    texto t1 = extraer_subtexto("abcdef", 2, 3)
+    imprimir t1
+    imprimir ""
+    texto t2 = extraer_subtexto("abcdef", 3)
+    imprimir t2
+    imprimir ""
+    texto t3 = extraer_antes_de("uno,dos", ",")
+    imprimir t3
+    imprimir ""
+    texto t4 = extraer_despues_de("clave:valor", ":")
+    imprimir t4
+    imprimir ""
+    imprimir longitud_texto(t4)
+    imprimir ""
+fin_principal

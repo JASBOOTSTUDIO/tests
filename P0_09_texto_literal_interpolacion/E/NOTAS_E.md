@@ -1,8 +1,42 @@
-# E — `texto`, literales e interpolación (errores y límites)
+# P0_09_texto_literal_interpolacion — Notas E (errores / límites)
 
-| Archivo | Qué prueba | Resultado **jbc** (revisado) |
-|---------|------------|------------------------------|
-| `e_interp_sin_cierre_llave.jasb` | `"… ${ expr` sin `}` antes de `"` | **Fallo compilación** — error léxico: cadena no cerrada. |
-| `e_literal_texto_no_cerrada.jasb` | Literal `"` sin cerrar en declaración `texto` | **Fallo compilación** — mismo error léxico. |
-| `e_interp_vacia.jasb` | `"${}"` (expresión vacía) | **Compila y ejecuta**; en tiempo de ejecución se imprime `${` (comportamiento actual; convendría error en codegen o en parse de la subexpresión). |
-| `e_interp_expresion_invalida.jasb` | `"x${@}y"` — `@` no es token en sub-parser | **Compila**; salida anómala `x${y` (subexpresión falla y `emit_print_interpolated` emite literal parcial). Catálogo **E** documenta el hallazgo para endurecer el compilador. |
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
+
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `e_interp_expresion_invalida.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_interp_expresion_invalida.jasb`](./e_interp_expresion_invalida.jasb).
+
+---
+
+## `e_interp_sin_cierre_llave.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_interp_sin_cierre_llave.jasb`](./e_interp_sin_cierre_llave.jasb).
+
+---
+
+## `e_interp_vacia.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_interp_vacia.jasb`](./e_interp_vacia.jasb).
+
+---
+
+## `e_literal_texto_no_cerrada.jasb`
+- **Convención de nombre:** Prefijo **`e_`**: error esperado.
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_literal_texto_no_cerrada.jasb`](./e_literal_texto_no_cerrada.jasb).

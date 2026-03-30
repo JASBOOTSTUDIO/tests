@@ -1,9 +1,17 @@
-# P2_24_trig_exp_log — notas S
+# P2_24_trig_exp_log — Notas S (estrés / integración)
+
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
+
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
 
 ## `s_estres_p24_trig_exp_mil.jasb`
-
-Bucle **80 000** iteraciones: en cada una `sin`, `cos` y `exp` sobre un angulo incremental; acumula **suma** (flotante).
-
-**Salida esperada** (primera linea numerica, luego vacia): **`8.0766`** (float32 con la VM actual; si difiere, actualizar comentario en el `.jasb` y esta nota).
-
-Ejecutar: `.\bin\jb.cmd tests\P2_24_trig_exp_log\S\s_estres_p24_trig_exp_mil.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - S: estres sin/cos/exp en bucle (80k) con acumulador.
+  - Esperado (jb): 8.0766 y linea vacia (checksum float32; recalibrar si cambia la VM).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_p24_trig_exp_mil.jasb`](./s_estres_p24_trig_exp_mil.jasb).

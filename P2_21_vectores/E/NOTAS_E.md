@@ -1,27 +1,126 @@
-# P2_21_vectores — notas E
+# P2_21_vectores — Notas E (errores / límites)
 
-Cada archivo debe **fallar la compilación** (`jbc` distinto de cero).
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-| Archivo | Qué prueba |
-|---------|------------|
-| `e_cu_p21_vec2_arity.jasb` | `vec2` con **3** argumentos → mensaje de constructor (2 requeridos). |
-| `e_cu_p21_vec2_arity_un_arg.jasb` | `vec2` con **1** argumento → mismo tipo de mensaje. |
-| `e_cu_p21_vec3_arity_extra.jasb` | `vec3` con **4** argumentos → constructor (3 requeridos). |
-| `e_cu_p21_vec4_arity_pocos.jasb` | `vec4` con **3** argumentos → constructor (4 requeridos). |
-| `e_cu_p21_vec3_cross_arity.jasb` | `vec3_cross` con **2** argumentos → aridad (3 requeridos). |
-| `e_cu_p21_vec3_cross_demasiados.jasb` | `vec3_cross` con **4** argumentos → aridad. |
-| `e_cu_p21_vec2_dot_demasiados.jasb` | `vec2_dot` con **3** argumentos → aridad (2 requeridos). |
-| `e_cu_p21_vec3_dot_arity.jasb` | `vec3_dot` con **1** argumento → aridad. |
-| `e_cu_p21_vec3_dot_miembro.jasb` | `vec3_dot(u.x, v)` → argumentos deben ser **identificadores** de vector, no miembros. |
-| `e_cu_p21_vec3_longitud_arity.jasb` | `vec3_longitud` con **2** argumentos → aridad (1 requerido). |
-| `e_cu_p21_vec3_normalizar_arity.jasb` | `vec3_normalizar` con **1** argumento → aridad (2 requeridos). |
-| `e_cu_p21_vec4_normalizar_arity.jasb` | `vec4_normalizar` con **1** argumento → aridad. |
 
-Comprobar todos (desde la raíz del repo):
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-```powershell
-Get-ChildItem tests\P2_21_vectores\E\*.jasb | ForEach-Object {
-  & .\sdk-dependiente\jas-compiler-c\bin\jbc.exe $_.FullName -o $env:TEMP\p21e.jbo 2>&1 | Out-Null
-  if ($LASTEXITCODE -eq 0) { Write-Host "FALLO: compilo (no deberia): $($_.Name)" }
-}
-```
+---
+
+## `e_cu_p21_vec2_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: constructor vec2 exige exactamente 2 argumentos flotantes.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec2_arity.jasb`](./e_cu_p21_vec2_arity.jasb).
+
+---
+
+## `e_cu_p21_vec2_arity_un_arg.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec2 requiere 2 argumentos; con 1 debe fallar con mensaje de constructor.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec2_arity_un_arg.jasb`](./e_cu_p21_vec2_arity_un_arg.jasb).
+
+---
+
+## `e_cu_p21_vec2_dot_demasiados.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec2_dot con 3 argumentos.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec2_dot_demasiados.jasb`](./e_cu_p21_vec2_dot_demasiados.jasb).
+
+---
+
+## `e_cu_p21_vec3_arity_extra.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3 con 4 argumentos (constructor exige 3).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_arity_extra.jasb`](./e_cu_p21_vec3_arity_extra.jasb).
+
+---
+
+## `e_cu_p21_vec3_cross_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_cross requiere tres identificadores (destino, a, b).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_cross_arity.jasb`](./e_cu_p21_vec3_cross_arity.jasb).
+
+---
+
+## `e_cu_p21_vec3_cross_demasiados.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_cross con mas de 3 argumentos.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_cross_demasiados.jasb`](./e_cu_p21_vec3_cross_demasiados.jasb).
+
+---
+
+## `e_cu_p21_vec3_dot_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_dot requiere exactamente 2 argumentos.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_dot_arity.jasb`](./e_cu_p21_vec3_dot_arity.jasb).
+
+---
+
+## `e_cu_p21_vec3_dot_miembro.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_dot exige identificadores vector completos, no .x / expresiones.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_dot_miembro.jasb`](./e_cu_p21_vec3_dot_miembro.jasb).
+
+---
+
+## `e_cu_p21_vec3_longitud_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_longitud con dos argumentos.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_longitud_arity.jasb`](./e_cu_p21_vec3_longitud_arity.jasb).
+
+---
+
+## `e_cu_p21_vec3_normalizar_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec3_normalizar requiere destino y origen (2 argumentos).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec3_normalizar_arity.jasb`](./e_cu_p21_vec3_normalizar_arity.jasb).
+
+---
+
+## `e_cu_p21_vec4_arity_pocos.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec4 con 3 argumentos (constructor exige 4).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec4_arity_pocos.jasb`](./e_cu_p21_vec4_arity_pocos.jasb).
+
+---
+
+## `e_cu_p21_vec4_normalizar_arity.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: vec4_normalizar sin argumento de origen (solo 1).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p21_vec4_normalizar_arity.jasb`](./e_cu_p21_vec4_normalizar_arity.jasb).

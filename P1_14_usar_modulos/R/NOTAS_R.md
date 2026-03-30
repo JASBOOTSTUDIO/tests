@@ -1,11 +1,78 @@
-# R — Programas válidos (`usar`), **jbc**
+# P1_14_usar_modulos — Notas R (regresión / válidos)
 
-| Archivo | Qué ejercita | Salida esperada (`jbc -e`) |
-|---------|----------------|----------------------------|
-| `r_usar_un_modulo.jasb` | `usar todas de` + función `enviar` del módulo | `42` |
-| `r_usar_cadena_imports.jasb` | Principal → `usar todas de` anidado → símbolos `enviar` en cadena | `31` (`10*3+1`) |
-| `r_mod_export.jasb` | Módulo auxiliar: `enviar funcion doble`, `funcion triple` sin `enviar` | (no es entrypoint obligatorio) |
-| `r_usar_named_de.jasb` | `usar { doble } de "r_mod_export.jasb"` | `40` |
-| `r_usar_todo_de_export.jasb` | `usar todo de "r_mod_export.jasb"` (solo símbolos `enviar`) | `6` (`doble(3)`) |
+Los casos **R** son programas **válidos** para comprobar regresiones o escenarios exigentes. Deben compilar con `jbc` y ejecutarse con la VM según [EJECUCION.md](../../docs/EJECUCION.md).
 
-Medición: `Measure-Command { & bin\jbc.exe tests\P1_14_usar_modulos\R\r_usar_cadena_imports.jasb -e }` desde la raíz del repo.
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `r_mod_chain_b.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_mod_chain_b.jasb`](./r_mod_chain_b.jasb).
+
+---
+
+## `r_mod_chain_c.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_mod_chain_c.jasb`](./r_mod_chain_c.jasb).
+
+---
+
+## `r_mod_export.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_mod_export.jasb`](./r_mod_export.jasb).
+
+---
+
+## `r_mod_ops.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_mod_ops.jasb`](./r_mod_ops.jasb).
+
+---
+
+## `r_usar_cadena_imports.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_cadena_imports.jasb`](./r_usar_cadena_imports.jasb).
+
+---
+
+## `r_usar_named_de.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_named_de.jasb`](./r_usar_named_de.jasb).
+
+---
+
+## `r_usar_todo_de_export.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_todo_de_export.jasb`](./r_usar_todo_de_export.jasb).
+
+---
+
+## `r_usar_un_modulo.jasb`
+- **Convención de nombre:** Prefijo **`r_`**: regresión o camino válido.
+- **Comentarios de cabecera:** *(ninguno; usar el cuerpo del programa y el nombre del archivo.)*
+- **Qué se prueba:** caso **R** — regresión o camino válido algo exigente; debe **compilar** con `jbc` y **ejecutar** en la VM sin fallo no previsto.
+- **Salida / verificación:** si el `.jasb` documenta líneas esperadas en los `#`, usarlas como referencia; si no, revisar `README.md` de la batería o ejecutar y anotar la salida en una revisión manual posterior.
+- **Fuente:** [`r_usar_un_modulo.jasb`](./r_usar_un_modulo.jasb).

@@ -1,0 +1,6 @@
+# E: extraer_antes_de tres argumentos
+
+principal
+    texto t = extraer_antes_de("a", "b", "c")
+    imprimir t
+fin_principal

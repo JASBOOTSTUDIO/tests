@@ -1,0 +1,6 @@
+# E: extraer_subtexto sin argumentos
+
+principal
+    texto t = extraer_subtexto()
+    imprimir t
+fin_principal

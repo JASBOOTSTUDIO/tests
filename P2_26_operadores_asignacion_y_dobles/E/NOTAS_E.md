@@ -1,13 +1,26 @@
-# P2_26 — notas E
+# P2_26_operadores_asignacion_y_dobles — Notas E (errores / límites)
 
-| Archivo | Esperado |
-|---------|----------|
-| `e_cu_p26_compuesto_miembro_registro.jasb` | `jbc` código ≠ 0; mensaje que indica que los operadores compuestos solo aplican a variable simple. |
-| `e_cu_p26_compuesto_literal.jasb` | `jbc` código ≠ 0; error de sintaxis (literal a la izquierda de `+=`). |
+Los casos **E** documentan entradas inválidas, reglas del lenguaje rechazadas o límites. Lo habitual es **fallo de compilación** con `jbc` (código de salida ≠ 0), salvo que el `README` de esta batería indique explícitamente error en **ejecución**.
 
-```powershell
-foreach ($f in Get-ChildItem tests\P2_26_operadores_asignacion_y_dobles\E\*.jasb) {
-  & .\sdk-dependiente\jas-compiler-c\bin\jbc.exe $f.FullName -o $env:TEMP\p26e.jbo 2>&1 | Out-Null
-  if ($LASTEXITCODE -eq 0) { Write-Host "FALLO: compilo: $($f.Name)" }
-}
-```
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
+
+## `e_cu_p26_compuesto_literal.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: operador compuesto no aplicable a literal.
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p26_compuesto_literal.jasb`](./e_cu_p26_compuesto_literal.jasb).
+
+---
+
+## `e_cu_p26_compuesto_miembro_registro.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera en el `.jasb`:**
+  - E: += en miembro de registro debe fallar en compilacion (solo variable simple).
+- **Qué se prueba:** caso **E** — escenario de error o límite descrito en esta batería (típicamente **compilación** rechazada).
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje de error acorde, salvo que el `README` local indique validación solo en VM.
+- **Fuente:** [`e_cu_p26_compuesto_miembro_registro.jasb`](./e_cu_p26_compuesto_miembro_registro.jasb).

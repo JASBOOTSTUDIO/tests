@@ -1,24 +1,16 @@
-# S — Estrés (`principal` / `fin_principal`), **jbc**
+# P0_01_principal_fin_principal — Notas S (estrés / integración)
 
-## Script
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
 
-- **`s_repeticion_compile_run.ps1`**: repite **N** veces (por defecto 200) la secuencia **compilar + ejecutar** (`jbc -e`) sobre `R/r_baseline_minimo.jasb`, resolviendo `jbc.exe` desde la raíz del repo (`bin\jbc.exe`).
 
-## Uso
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
 
-Ejecutar desde PowerShell en esta carpeta:
+---
 
-```powershell
-.\s_repeticion_compile_run.ps1
-```
-
-Ajustar `$N` en el script para mayor presión (miles de ciclos).
-
-## Objetivo
-
-Detectar regresiones de **jbc** o de la VM ante repetición (manejos de archivos temporales `.jbo`, `spawn` de la VM, etc.), no la lógica del bloque `principal` en sí.
-
-## Producción (carga realista P01)
-
-- **`s_produccion_linea_base.jasb`**: envoltorio mínimo con una salida entera estable; útil como sanity check entre pasadas pesadas.
-- Suite completa P01–P09: `tests/P0_estres_produccion_P01_P09_integracion/S/s_repeticion_todas_producciones_P01_P09.ps1`.
+## `s_produccion_linea_base.jasb`
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - Produccion: bloque minimo con salida estable (P01 envoltorio + P02 imprimir entero).
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_produccion_linea_base.jasb`](./s_produccion_linea_base.jasb).

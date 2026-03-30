@@ -1,20 +1,17 @@
-# P2_21_vectores — notas S
+# P2_21_vectores — Notas S (estrés / integración)
+
+Los casos **S** presionan tiempo de ejecución, memoria, pilas o combinaciones de APIs. Deben compilar; la salida o el tiempo depende del comentario en cada `.jasb`.
+
+
+Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [GUIA_NOTAS_E_R_S.md](../../docs/GUIA_NOTAS_E_R_S.md): una sección por archivo, comportamiento esperado y enlace al fuente.
+
+---
 
 ## `s_estres_p21_normalizar_millones.jasb`
-
-- Bucle `1_000_000` de `vec3_normalizar(n, v)` con `v = (3, 4, 0)`.
-- Al final imprime `n.x`, `n.y`, `n.z` (y líneas en blanco entre medias).
-
-Salida esperada en la última terna (vector unitario en el plano XY):
-
-| Línea | Valor aproximado |
-|-------|------------------|
-| `n.x` | `0.6000` |
-| `n.y` | `0.8000` |
-| `n.z` | `0.0000` |
-
-Ejecutar:
-
-```powershell
-.\bin\jb.cmd tests\P2_21_vectores\S\s_estres_p21_normalizar_millones.jasb
-```
+- **Convención de nombre:** Prefijo **`s_` / `s_estres_`**: **estrés** o integración.
+- **Comentarios de cabecera en el `.jasb`:**
+  - S: millones de vec3_normalizar sobre el mismo vector (3,4,0); resultado estable unitario.
+  - Salida final: tres imprimir de componentes (~0.6, ~0.8, 0) segun float32. Ver S/NOTAS_S.md.
+- **Qué se prueba:** caso **S** — estrés (tiempo, memoria, muchas iteraciones); debe **compilar** y **completar** salvo que la batería documente un aborto esperado.
+- **Salida / tiempos:** según comentarios en el `.jasb` o `README` local; puede tardar segundos o minutos.
+- **Fuente:** [`s_estres_p21_normalizar_millones.jasb`](./s_estres_p21_normalizar_millones.jasb).

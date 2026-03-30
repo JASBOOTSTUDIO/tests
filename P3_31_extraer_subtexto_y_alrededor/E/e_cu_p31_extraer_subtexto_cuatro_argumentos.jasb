@@ -1,0 +1,6 @@
+# E: extraer_subtexto cuatro argumentos
+
+principal
+    texto t = extraer_subtexto("a", 0, 1, 2)
+    imprimir t
+fin_principal
