@@ -1,0 +1,49 @@
+# --- Solo se versionan .jasb y .md en este repositorio ---
+# Cualquier otro tipo de archivo debe quedar ignorado salvo excepción explícita.
+
+# Salida del compilador / VM
+*.jbo
+*.exe
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.a
+*.lib
+*.ilk
+*.pdb
+
+# Scripts y envoltorios (viven en el monorepo/SDK, no aquí)
+*.ps1
+*.cmd
+*.bat
+*.sh
+
+# Capturas, logs y temporales
+*.log
+*.tmp
+*.bak
+*.txt
+build/
+dist/
+out/
+bin/
+temp/
+tmp/
+
+# IDE / SO
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vs/
+*.swp
+*~
+
+# Otros lenguajes / herramientas por si se colan
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
