@@ -1,0 +1,18 @@
+# R: tipo `objeto` con bloque declarativo y literal `json { }`.
+
+principal
+    objeto usuario {
+        nombre: "Juan"
+        edad: 25
+    }
+    objeto envoltorio = json {
+        "usuario": json {
+            nombre: "Ana"
+            edad: 30
+        }
+        "puntos": [10, 20, 30]
+    }
+    imprimir json_a_texto(json_objeto_obtener(usuario, "nombre"))
+    imprimir json_a_entero(json_objeto_obtener(usuario, "edad"))
+    imprimir json_lista_tamano(json_objeto_obtener(envoltorio, "puntos"))
+fin_principal

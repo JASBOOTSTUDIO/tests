@@ -1,0 +1,148 @@
+# S: Panorama de rendimiento P0_01 .. P3_34 — un solo programa autocontenido.
+# Ejecutar: jbc s_estres_panorama_P0_P34.jasb -e
+# Salida: checksum, linea vacia, marcador fijo, cap.n, json_hits, ast_score.
+
+constante entero ITERS = 400
+
+registro Capsula
+    entero n
+    flotante f
+fin_registro
+
+funcion mezcla(entero na, entero nb) retorna entero
+    retornar (na * 131 + nb * 17 + 9) % 10007
+fin_funcion
+
+funcion fib_peq(entero n) retorna entero
+    si n <= 1 entonces
+        retornar n
+    fin_si
+    retornar fib_peq(n - 1) + fib_peq(n - 2)
+fin_funcion
+
+principal
+    macro dup = (x) => x + x
+    macro escala = (t) => t + 1
+
+    entero chk = 5381
+    entero json_hits = 0
+    entero ast_score = 0
+    flotante sumtrig = 0.0
+    Capsula cap
+    cap.n = 1
+    cap.f = 0.5
+
+    mat4 M4
+    mat4_identidad(M4)
+    vec4 V4
+    vec4 R4
+    V4 = vec4(1.0, 2.0, 3.0, 1.0)
+
+    lista L = crear_lista()
+    mapa Mp = mapa_crear()
+    mapa_poner(Mp, 0, 1)
+    mapa_poner(Mp, 1, 2)
+    mapa_poner(Mp, 2, 0)
+
+    texto acc = "seed"
+    entero i = 0
+    mientras i < ITERS hacer
+        chk = (chk * 33 + mezcla(i, cap.n)) % 999983
+        chk = chk + dup(i % 15)
+        chk = chk + bit_shl(i % 5 + 1, i % 4)
+        chk = chk + bit_shr(255 + i % 20, i % 3 + 1)
+
+        sumtrig = sumtrig + sin(convertir_flotante("0.02"))
+        si i % 11 == 0 entonces
+            sumtrig = sumtrig + cos(convertir_flotante("0.03"))
+        fin_si
+        si i % 13 == 0 entonces
+            sumtrig = sumtrig + log(exp(convertir_flotante("1.002")))
+        fin_si
+
+        cap.n = cap.n + i % 7
+        cap.f = cap.f * convertir_flotante("1.0005")
+
+        mat4_mul_vec4(R4, M4, V4)
+        entero rsum = R4.x + R4.y + R4.z + R4.w
+        chk = chk + rsum
+
+        mapa_poner(Mp, 2, (mapa_obtener(Mp, 2) + i + mapa_obtener(Mp, i % 2)) % 10009)
+        chk = chk + mapa_obtener(Mp, 0)
+
+        si i % 17 == 0 entonces
+            lista_agregar(L, i % 997)
+        fin_si
+        si lista_tamano(L) > 0 entonces
+            chk = chk + lista_obtener(L, lista_tamano(L) - 1) % 251
+        fin_si
+
+        texto dig = str_desde_numero(i % 10)
+        chk = chk + convertir_entero(dig)
+        acc = concatenar(acc, "x")
+        texto subx = extraer_subtexto(acc, 0, 4)
+        chk = chk + longitud_texto(subx)
+        texto u = "PAN"
+        texto mixcase = concatenar(u, minusculas("ORAMA"))
+        si contiene_texto(mixcase, "ORA") entonces
+            chk = chk + codigo_caracter("P")
+        fin_si
+
+        entero root = json_parse("{\"user\":\"ana\",\"hits\":[3,5,8],\"ok\":true}")
+        entero hits = json_objeto_obtener(root, "hits")
+        entero hv = json_a_entero(json_lista_obtener(hits, i % 3))
+        entero okv = json_a_bool(json_objeto_obtener(root, "ok"))
+        texto packed = json_stringify(root)
+        json_hits = json_hits + hv + json_lista_tamano(hits) + okv
+        chk = chk + hv + longitud_texto(packed)
+
+        texto copia = ""
+        copiar_texto(concatenar("iter ", dig)) en copia
+        texto ult = ""
+        ultima_palabra(concatenar("fase ", copia)) en ult
+        ast_score = ast_score + longitud_texto(copia) + longitud_texto(ult)
+        si contiene_texto(copia, "iter") entonces
+            chk = chk + longitud_texto(ult)
+        fin_si
+
+        seleccionar i % 4 hacer
+            caso 0
+                chk = chk + fib_peq(6)
+            caso 1
+                chk = chk + escala(4)
+            caso 2, 3
+                chk = chk + 7
+        fin_seleccionar
+
+        entero j = 0
+        mientras j < 6 hacer
+            j++
+            si j == 4 entonces
+                continuar
+            fin_si
+            chk = chk + 1
+        fin_mientras
+
+        i++
+    fin_mientras
+
+    entero brk = 0
+    mientras brk < 20 hacer
+        brk++
+        si brk == 8 entonces
+            romper
+        fin_si
+    fin_mientras
+    chk = chk + brk + (sumtrig > 0.0)
+
+    imprimir chk
+    imprimir ""
+    imprimir "PANORAMA_P0_P34_OK"
+    imprimir ""
+    imprimir cap.n
+    imprimir ""
+    imprimir json_hits
+    imprimir ""
+    imprimir ast_score
+    imprimir ""
+fin_principal

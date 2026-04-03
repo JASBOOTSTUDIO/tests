@@ -1,0 +1,21 @@
+# R: registro con extiende (mismo mecanismo que clase).
+#     Salida esperada: 10 (x+y+z).
+
+registro Plano
+    entero px
+    entero py
+fin_registro
+
+registro Espacio extiende Plano
+    entero pz
+fin_registro
+
+principal
+    Espacio p
+    p.px = 2
+    p.py = 3
+    p.pz = 5
+    entero t
+    t = p.px + p.py + p.pz
+    imprimir t
+fin_principal

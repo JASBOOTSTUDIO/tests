@@ -1,0 +1,12 @@
+usar todas de "..\\..\\..\\stdlib\\forja\\monolito.jasb"
+
+funcion api(texto solicitud) retorna texto
+    si forja_es_get(solicitud, "/api/hola") entonces
+        retornar forja_json("{\"mensaje\":\"hola\"}")
+    fin_si
+    retornar forja_no_encontrado()
+fin_funcion
+
+principal
+    imprimir forja_monolito_http("127.0.0.1", 18087, api)
+fin_principal

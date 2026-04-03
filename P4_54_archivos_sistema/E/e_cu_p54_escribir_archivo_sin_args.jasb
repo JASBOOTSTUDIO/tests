@@ -1,0 +1,5 @@
+# E: escribir_archivo() sin texto
+
+principal
+    escribir_archivo()
+fin_principal

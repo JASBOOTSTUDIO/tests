@@ -1,0 +1,13 @@
+# E: la base debe declararse antes que la derivada.
+
+clase Derivada extiende BaseTarde
+    entero y
+fin_clase
+
+clase BaseTarde
+    entero x
+fin_clase
+
+principal
+    imprimir 0
+fin_principal

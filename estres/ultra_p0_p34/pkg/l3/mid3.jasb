@@ -1,0 +1,14 @@
+usar todas de "../l4/leaf.jasb"
+
+enviar funcion ultra_mid3(entero seed) retorna entero
+    lista L = crear_lista()
+    entero i = 0
+    entero acc = 0
+    mientras i < 20 hacer
+        entero v = ultra_leaf_score(seed + i)
+        mem_lista_agregar(L, v)
+        acc = acc + bit_shl(i % 8, 1) + (v % 97)
+        i += 1
+    fin_mientras
+    retornar acc + mem_lista_tamano(L)
+fin_funcion

@@ -1,0 +1,35 @@
+usar todas de "..\\..\\..\\stdlib\\Estructa\\codigo-jasb\\estructura.jasb"
+
+funcion vista_inicio(texto solicitud) retorna texto
+    retornar estructura_texto(estructura_ruta_sin_query(solicitud))
+fin_funcion
+
+funcion vista_productos(texto solicitud) retorna texto
+    retornar estructura_texto(estructura_ruta_sin_query(solicitud))
+fin_funcion
+
+funcion vista_equipo(texto solicitud) retorna texto
+    texto cuerpo = estructura_texto("Equipo puro")
+    cuerpo = concatenar(cuerpo, estructura_texto(estructura_ruta_sin_query(solicitud)))
+    retornar cuerpo
+fin_funcion
+
+funcion vista_contacto(texto solicitud) retorna texto
+    retornar estructura_texto(estructura_ruta_sin_query(solicitud))
+fin_funcion
+
+principal
+    texto nav = estructura_nav_simple("Inicio", "Productos", "Equipo", "Contacto")
+    texto req = "GET /equipo HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"
+    texto res = estructura_resolver_ruta_simple(
+        req,
+        "/", vista_inicio,
+        "/productos", vista_productos,
+        "/equipo", vista_equipo,
+        "/contacto", vista_contacto,
+        "Estructa", nav
+    )
+    imprimir contiene_texto(res, "HTTP/1.1 200 OK")
+    imprimir contiene_texto(res, "Equipo puro")
+    imprimir contiene_texto(res, "Ruta no encontrada") == 0
+fin_principal

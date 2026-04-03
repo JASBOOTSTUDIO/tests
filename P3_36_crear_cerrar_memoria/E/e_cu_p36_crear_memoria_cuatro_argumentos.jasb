@@ -1,0 +1,5 @@
+# E: crear_memoria con demasiados argumentos
+
+principal
+    crear_memoria("tests/P3_36_crear_cerrar_memoria/p36_bad.jmn", 1, 2, 3)
+fin_principal

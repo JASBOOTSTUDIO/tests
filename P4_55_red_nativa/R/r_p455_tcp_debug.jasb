@@ -1,0 +1,15 @@
+principal
+    socket s = tcp_conectar("127.0.0.1", 18081)
+    imprimir s
+    si s == 0 entonces
+        imprimir "tcp_error"
+    sino
+        bytes peticion = bytes_desde_texto("GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+        entero enviados = tcp_enviar(s, peticion)
+        imprimir enviados
+        bytes recibidos = tcp_recibir(s, 4096)
+        imprimir bytes_tamano(recibidos)
+        imprimir bytes_a_texto(recibidos)
+        tcp_cerrar(s)
+    fin_si
+fin_principal

@@ -1,0 +1,6 @@
+# E: termina_con con tres argumentos
+
+principal
+    entero x = termina_con("a", "b", "c")
+    imprimir x
+fin_principal

@@ -1,0 +1,6 @@
+# E: termina_con sin argumentos
+
+principal
+    entero x = termina_con()
+    imprimir x
+fin_principal

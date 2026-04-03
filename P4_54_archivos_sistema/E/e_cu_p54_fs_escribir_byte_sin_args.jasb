@@ -1,0 +1,7 @@
+# E: fs_escribir_byte() sin valor de byte
+
+principal
+    entero fh = abrir_archivo("p54_e_dummy.bin", "wb")
+    fs_escribir_byte()
+    cerrar_archivo(fh)
+fin_principal

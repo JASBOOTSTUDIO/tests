@@ -1,0 +1,26 @@
+# S: contiene_texto alternando patrón presente / ausente (strstr acierto y fallo)
+# Pares: "ab" → 1; impares: "~~~" → 0. 20000 vueltas → acc 10000
+# Salida: 1601, vacío, 10000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 20000 hacer
+        si j % 2 == 0 entonces
+            acc += contiene_texto(s, "ab")
+        sino
+            acc += contiene_texto(s, "~~~")
+        fin_si
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

@@ -1,0 +1,9 @@
+usar todas de "..\\..\\..\\stdlib\\http\\http_basico.jasb"
+
+principal
+    texto respuesta = https_obtener_texto("www.google.com", 443, "/")
+    imprimir longitud_texto(respuesta)
+    imprimir http_extraer_estado(respuesta)
+    imprimir contiene_texto(respuesta, "HTTP/")
+fin_principal
+

@@ -1,0 +1,22 @@
+# R: `buscar` llena `resultado` con el concepto o con el valor asociado.
+
+principal
+    crear_memoria("../salidas/r_buscar/p38_resultado.jmn", 128, 512)
+
+    recordar "animal"
+    recordar "edad" con valor "veinticinco"
+
+    buscar "animal"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "edad"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "animal"
+    imprimir_id resultado
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

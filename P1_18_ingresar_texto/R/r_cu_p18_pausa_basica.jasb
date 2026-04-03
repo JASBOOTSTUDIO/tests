@@ -1,0 +1,14 @@
+# R: `pausa` muestra un aviso y detiene el flujo hasta que el usuario pulse una tecla.
+# Uso esperado:
+#   1) se imprime "antes"
+#   2) se limpia la consola
+#   3) `pausa("Pulse una tecla para seguir")` muestra ese mensaje
+#   4) al pulsar una tecla, se imprime "despues" y una linea vacia
+
+principal
+    imprimir "antes"
+    limpiar_consola()
+    pausa("Pulse una tecla para seguir")
+    imprimir "despues"
+    imprimir ""
+fin_principal

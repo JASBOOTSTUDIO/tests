@@ -1,0 +1,6 @@
+# E: buscar_en_texto sin argumentos
+
+principal
+    entero x = buscar_en_texto()
+    imprimir x
+fin_principal

@@ -1,0 +1,22 @@
+# S: solo buscar_en_texto (misma emisión que contiene; fuerza el nombre en el compilador)
+# 15000× buscar_en_texto(s,"ab") con s de longitud 1601 → acc 15000
+# Salida: 1601, vacío, 15000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 15000 hacer
+        acc += buscar_en_texto(s, "ab")
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

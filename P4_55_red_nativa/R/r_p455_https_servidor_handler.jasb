@@ -1,0 +1,16 @@
+usar todas de "..\\..\\..\\stdlib\\http\\http_basico.jasb"
+
+funcion manejar_seguro(texto solicitud) retorna texto
+    texto ruta = http_extraer_ruta(solicitud)
+    retornar concatenar("seguro=", ruta)
+fin_funcion
+
+principal
+    imprimir https_escuchar_una_vez(
+        "127.0.0.1",
+        18443,
+        "c:\\src\\jasboot\\tests\\P4_55_red_nativa\\certs\\localhost-cert.pem",
+        "c:\\src\\jasboot\\tests\\P4_55_red_nativa\\certs\\localhost-key.pem",
+        manejar_seguro
+    )
+fin_principal

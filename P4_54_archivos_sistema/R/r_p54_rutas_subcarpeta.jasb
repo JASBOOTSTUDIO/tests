@@ -1,0 +1,56 @@
+# R: 10 archivos en subcarpeta — rutas relativas, listar con prefijo, existe, fs_leer_texto
+#
+# CWD = esta carpeta (R/). Crea `p54_r_sub_<timestamp>/f0.txt` … `f9.txt`.
+#
+# Carpetas: en Windows `sistema_ejecutar` usa `cmd /c md <dir>` (nombre único por
+# timestamp; `md` evita el error de sintaxis que a veces da `if not exist` con `system()`).
+# En Linux/macOS use `mkdir -p` en la cadena o cree `dir` a mano antes de ejecutar.
+#
+# Nota codegen: no anidar `str_desde_numero(ts)` como segundo argumento de
+# `concatenar(...)`; puede chocar registros temporales. Usar variable intermedia.
+#
+# Comprueba:
+# - Rutas con separador `/` (portable con fopen en Windows y Unix)
+# - `abrir_archivo` / `escribir_archivo` en rutas con componente directorio
+# - `listar_archivos("sub/f*.txt")` → solo nombres base (sin prefijo de ruta)
+# - `fs_leer_texto`, `existe_archivo` con ruta anidada
+#
+# Salida esperada (6 líneas):
+#   10
+#   1
+#   1
+#   1
+#   0
+#   1
+
+principal
+    entero ts = obtener_timestamp()
+    texto ts_txt = str_desde_numero(ts)
+    texto dir = concatenar("p54_r_sub_", ts_txt)
+    texto cmd = concatenar("cmd /c md ", dir)
+    sistema_ejecutar(cmd)
+    entero i = 0
+    mientras i < 10 hacer
+        texto num = str_desde_numero(i)
+        texto ruta = concatenar(concatenar(concatenar(dir, "/f"), num), ".txt")
+        entero fh = abrir_archivo(ruta, "wb")
+        escribir_archivo(num, fh)
+        cerrar_archivo(fh)
+        i += 1
+    fin_mientras
+    texto pat = concatenar(dir, "/f*.txt")
+    texto L = listar_archivos(pat)
+    lista noms = dividir_texto(L, "\n")
+    imprimir mem_lista_tamano(noms)
+    entero c0 = contiene_texto(L, "f0.txt")
+    entero c9 = contiene_texto(L, "f9.txt")
+    imprimir c0
+    imprimir c9
+    texto r3 = concatenar(dir, "/f3.txt")
+    texto t3 = fs_leer_texto(r3)
+    imprimir longitud(t3)
+    texto mal = concatenar(dir, "/archivo_fantasma.dat")
+    imprimir existe_archivo(mal)
+    texto r0 = concatenar(dir, "/f0.txt")
+    imprimir existe_archivo(r0)
+fin_principal

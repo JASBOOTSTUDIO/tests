@@ -1,0 +1,25 @@
+# R: varias capas extiende; acceso a campos de abuelo, padre y propio.
+#     Salida esperada: 6 (1+2+3) y 3 (profundidad).
+
+clase NivelA
+    entero na
+fin_clase
+
+clase NivelB extiende NivelA
+    entero nb
+fin_clase
+
+clase NivelC extiende NivelB
+    entero nc
+fin_clase
+
+principal
+    NivelC x
+    x.na = 1
+    x.nb = 2
+    x.nc = 3
+    entero suma
+    suma = x.na + x.nb + x.nc
+    imprimir suma
+    imprimir x.nc
+fin_principal

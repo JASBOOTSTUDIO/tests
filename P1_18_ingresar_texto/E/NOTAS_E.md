@@ -25,6 +25,15 @@ Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [G
 
 ---
 
+## `e_cu_p18_pausa_con_argumento.jasb`
+- **Convención de nombre:** Prefijo **`e_cu_`**: caso de error **curado** (suele ser compilación).
+- **Comentarios de cabecera:** *(ninguno; basarse en el nombre del archivo y en el cuerpo leyendo el `.jasb`.)*
+- **Qué se prueba:** caso **E** — `pausa` usada con más de un argumento cuando solo admite `pausa` o `pausa("mensaje")`.
+- **Resultado esperado:** `jbc` con **código de salida ≠ 0** y mensaje claro de aridad / uso válido.
+- **Fuente:** [`e_cu_p18_pausa_con_argumento.jasb`](./e_cu_p18_pausa_con_argumento.jasb).
+
+---
+
 ## `e_ej_p18_str_a_entero_no_numerico_sin_intentar.jasb`
 - **Convención de nombre:** Prefijo **`e_ej_`**: error de **ejecución** o runtime documentado en la batería (no solo compilador).
 - **Comentarios de cabecera en el `.jasb`:**

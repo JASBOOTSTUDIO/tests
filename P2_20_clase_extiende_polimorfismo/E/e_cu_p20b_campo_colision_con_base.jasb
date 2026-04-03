@@ -1,0 +1,13 @@
+# E: campo derivado con el mismo nombre que uno de la base.
+
+clase BaseCol
+    entero id
+fin_clase
+
+clase HijaCol extiende BaseCol
+    entero id
+fin_clase
+
+principal
+    imprimir 0
+fin_principal

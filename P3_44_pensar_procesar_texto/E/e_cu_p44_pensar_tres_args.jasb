@@ -1,0 +1,5 @@
+# E: `pensar` no admite tres argumentos.
+
+principal
+    pensar("a", "b", "c")
+fin_principal

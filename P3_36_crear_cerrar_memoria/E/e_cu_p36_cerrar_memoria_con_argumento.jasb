@@ -1,0 +1,5 @@
+# E: cerrar_memoria con argumento
+
+principal
+    cerrar_memoria("tests/P3_36_crear_cerrar_memoria/p36_smoke.jmn")
+fin_principal

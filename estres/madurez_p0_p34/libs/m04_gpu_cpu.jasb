@@ -1,0 +1,17 @@
+enviar constante entero GPU_ROUNDS = 12
+
+enviar funcion gpu_cpu_checksum() retorna entero
+    mat4 M
+    mat4_identidad(M)
+    vec4 V
+    vec4 R
+    V = vec4(1.0, 2.0, 3.0, 1.0)
+    entero i = 0
+    entero acc = 0
+    mientras i < GPU_ROUNDS hacer
+        mat4_mul_vec4(R, M, V)
+        acc = acc + R.x + R.y + R.z + R.w + i
+        i += 1
+    fin_mientras
+    retornar acc
+fin_funcion

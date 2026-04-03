@@ -1,0 +1,22 @@
+principal
+    socket s = tcp_conectar("www.google.com", 443)
+    imprimir s
+    si s == 0 entonces
+        imprimir "tcp_error"
+    sino
+        tls t = tls_cliente(s, "www.google.com")
+        imprimir t
+        si t == 0 entonces
+            imprimir "tls_error"
+        sino
+            texto req = "GET / HTTP/1.1\r\nHost: www.google.com\r\nConnection: close\r\n\r\n"
+            bytes req_bytes = bytes_desde_texto(req)
+            imprimir tls_enviar(t, req_bytes)
+            bytes raw = tls_recibir(t, 4096)
+            imprimir bytes_tamano(raw)
+            imprimir extraer_antes_de(bytes_a_texto(raw), "\r")
+            tls_cerrar(t)
+        fin_si
+        tcp_cerrar(s)
+    fin_si
+fin_principal

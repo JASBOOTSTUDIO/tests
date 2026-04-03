@@ -1,0 +1,8 @@
+principal
+    entero root = json_parse("{\"user\":\"ana\",\"hits\":[3,5,8],\"ok\":true}")
+    entero hits = json_objeto_obtener(root, "hits")
+    imprimir json_a_texto(json_objeto_obtener(root, "user"))
+    imprimir json_lista_tamano(hits)
+    imprimir json_a_entero(json_lista_obtener(hits, 2))
+    imprimir json_a_bool(json_objeto_obtener(root, "ok"))
+fin_principal

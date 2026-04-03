@@ -1,0 +1,39 @@
+
+
+funcion crear_conceptos() retorna texto
+    # texto texto_clave = ""
+    # texto texto_valor = ""
+    # imprimir_sin_salto "Ingrese el concepto: "
+    # ingresar_texto texto_clave
+    # texto_clave = texto_clave
+    # imprimir_sin_salto "Ingrese el valor: "
+    # ingresar_texto texto_valor
+    # texto_valor = texto_valor
+    # recordar texto_clave con valor texto_valor
+    retornar "texto_clave"
+fin_funcion
+
+
+principal 
+    crear_memoria("../salidas/r_recordar/p37_recordar.jmn", 128, 512)
+    texto iteracion = ""
+    mientras iteracion != "salir" hacer
+        imprimir "============ Menu de opciones ================"
+        imprimir "1. Crear concepto."
+        imprimir "2. Buscar concepto por cleve."
+        imprimir "3. salir"
+        imprimir_sin_salto "Ingresa una Opcion: "
+        ingresar_texto iteracion
+
+        seleccionar iteracion hacer
+            caso "1"
+                imprimir crear_conceptos()
+            caso "2"
+                imprimir "Caso 2"
+        fin_seleccionar
+
+
+
+    fin_mientras
+    cerrar_memoria()
+fin_principal

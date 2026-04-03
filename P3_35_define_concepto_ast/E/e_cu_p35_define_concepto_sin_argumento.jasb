@@ -1,0 +1,6 @@
+# E: define_concepto sin argumento
+
+principal
+    define_concepto
+fin_principal
+ 

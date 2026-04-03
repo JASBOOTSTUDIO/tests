@@ -1,0 +1,6 @@
+# E: existe_archivo() sin ruta
+
+principal
+    entero x = existe_archivo()
+    imprimir x
+fin_principal

@@ -1,0 +1,12 @@
+# R: define_concepto simple y con descripcion
+#
+# Salida esperada:
+#   1
+#   (vacio)
+
+principal
+    define_concepto "temperatura"
+    define_concepto "humedad" como "Humedad relativa del ambiente"
+    imprimir 1
+    imprimir ""
+fin_principal

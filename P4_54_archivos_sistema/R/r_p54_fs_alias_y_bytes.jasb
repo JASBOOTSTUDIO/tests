@@ -1,0 +1,32 @@
+# R: alias fs_* + bytes binarios
+#
+# CWD = R/.
+# Salida:
+#   XY
+#   65
+#   0
+#   255
+
+principal
+    entero fh = fs_abrir("p54_r_fsalias.txt", "w")
+    fs_escribir("XY", fh)
+    fs_escribir("\n", fh)
+    fs_cerrar(fh)
+    fh = fs_abrir("p54_r_fsalias.txt", "r")
+    texto ln = fs_leer_linea(fh)
+    fs_cerrar(fh)
+    imprimir ln
+    fh = abrir_archivo("p54_r_b.bin", "wb")
+    fs_escribir_byte(65, fh)
+    fs_escribir_byte(0, fh)
+    fs_escribir_byte(255, fh)
+    cerrar_archivo(fh)
+    fh = abrir_archivo("p54_r_b.bin", "rb")
+    entero b1 = fs_leer_byte(fh)
+    entero b2 = fs_leer_byte(fh)
+    entero b3 = fs_leer_byte(fh)
+    cerrar_archivo(fh)
+    imprimir b1
+    imprimir b2
+    imprimir b3
+fin_principal

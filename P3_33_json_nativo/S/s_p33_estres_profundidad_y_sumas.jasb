@@ -1,0 +1,26 @@
+# S: arbol anidado, suma de lista larga, salida formateada (no debe fallar).
+
+principal
+    entero tree = json_parse("{\"l1\":{\"l2\":{\"l3\":{\"l4\":{\"x\":99,\"y\":[10,20,30]}}}}}")
+    entero l4 = json_objeto_obtener(json_objeto_obtener(json_objeto_obtener(json_objeto_obtener(tree, "l1"), "l2"), "l3"), "l4")
+    imprimir json_a_entero(json_objeto_obtener(l4, "x"))
+    entero ys = json_objeto_obtener(l4, "y")
+    entero i = 0
+    entero suma = 0
+    mientras i < json_lista_tamano(ys) hacer
+        suma = suma + json_a_entero(json_lista_obtener(ys, i))
+        i = i + 1
+    fin_mientras
+    imprimir suma
+    entero serie = json_parse("{\"nums\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}")
+    entero nums = json_objeto_obtener(serie, "nums")
+    entero j = 0
+    entero sum2 = 0
+    mientras j < json_lista_tamano(nums) hacer
+        sum2 = sum2 + json_a_entero(json_lista_obtener(nums, j))
+        j = j + 1
+    fin_mientras
+    imprimir sum2
+    entero sangria = 2
+    imprimir json_stringify(tree, sangria)
+fin_principal

@@ -1,0 +1,31 @@
+# R: `aprender` sentencia y `aprender` / `aprender_peso` llamada dejan el concepto accesible.
+
+principal
+    crear_memoria("../salidas/r_aprender/p40_aprender.jmn", 128, 512)
+
+    flotante peso_llamada = 0.5
+    flotante peso_explicito = 0.7
+
+    aprender "animal"
+    aprender "energia" con peso peso_explicito
+    aprender("musica", peso_llamada)
+    aprender_peso("ritmo", peso_llamada)
+
+    buscar "animal"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "energia"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "musica"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "ritmo"
+    imprimir_id resultado
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

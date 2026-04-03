@@ -1,0 +1,21 @@
+usar todo de "m01_core.jasb"
+
+enviar funcion texto_json_acc(entero n) retorna entero
+    entero i = 0
+    entero acc = 0
+    texto seed = "seed"
+    mientras i < n hacer
+        seed = concatenar(seed, "x")
+        texto sub = extraer_subtexto(seed, 0, 4)
+        entero root = json_parse("{\"hits\":[3,5,8],\"ok\":true,\"tag\":\"jas\"}")
+        entero hits = json_objeto_obtener(root, "hits")
+        entero hv = json_a_entero(json_lista_obtener(hits, i % 3))
+        entero ok = json_a_bool(json_objeto_obtener(root, "ok"))
+        texto packed = json_stringify(root)
+        si contiene_texto(packed, "jas") entonces
+            acc = acc + hv + ok + longitud_texto(sub)
+        fin_si
+        i += 1
+    fin_mientras
+    retornar acc + mad_mix(n, acc % 17)
+fin_funcion

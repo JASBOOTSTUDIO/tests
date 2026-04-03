@@ -1,0 +1,6 @@
+# E: contiene_texto con un solo argumento
+
+principal
+    entero x = contiene_texto("solo")
+    imprimir x
+fin_principal

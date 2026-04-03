@@ -1,0 +1,7 @@
+# E: `mem_asociar` requiere tres argumentos.
+
+principal
+    crear_memoria("../salidas/e_asociar/p39_error.jmn", 128, 512)
+    mem_asociar("origen", "destino")
+    cerrar_memoria()
+fin_principal

@@ -1,0 +1,23 @@
+# S: varias asociaciones en una misma memoria y verificacion de fuerzas.
+
+principal
+    crear_memoria("../salidas/s_asociar/p39_lote.jmn", 256, 1024)
+
+    flotante w2 = 0.55
+
+    asociar "ctx" con "nodo_a"
+    mem_asociar("ctx", "nodo_b", w2)
+    asociar "ctx" con "nodo_c"
+    asociar "nodo_c" con "nodo_d"
+
+    imprimir_flotante mem_obtener_fuerza("ctx", "nodo_a")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("ctx", "nodo_b")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("ctx", "nodo_c")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("nodo_c", "nodo_d")
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

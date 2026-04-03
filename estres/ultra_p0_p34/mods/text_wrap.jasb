@@ -1,0 +1,5 @@
+usar todo de "../pkg/l4/leaf.jasb"
+
+enviar funcion ultra_text_wrap(entero seed) retorna entero
+    retornar ultra_leaf_score(seed) + ultra_leaf_score(seed + 1)
+fin_funcion

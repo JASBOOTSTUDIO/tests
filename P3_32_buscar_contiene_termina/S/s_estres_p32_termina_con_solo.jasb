@@ -1,0 +1,22 @@
+# S: solo termina_con (sufijo en caché; sin mezclar contiene/buscar)
+# s termina en "b"; 18000× termina_con(s,"b") → acc 18000
+# Salida: 1601, vacío, 18000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 18000 hacer
+        acc += termina_con(s, "b")
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

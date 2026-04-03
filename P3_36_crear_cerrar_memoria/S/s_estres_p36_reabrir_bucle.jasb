@@ -1,0 +1,38 @@
+# S: crear/cerrar memoria en bucle sobre el mismo archivo
+#
+# Salida esperada:
+#   40
+#   (vacio)
+#   1
+#   (vacio)
+
+principal
+    entero i = 0
+    texto iteracion = ""
+    mientras i < 40 hacer
+        crear_memoria("../salidas/s_stress/p36_stress.jmn", 128, 512)
+        recordar "iteracion ${i}" con valor i
+        cerrar_memoria()
+        i += 1
+    fin_mientras
+
+    crear_memoria("../salidas/s_stress/p36_stress.jmn", 128, 512)
+    buscar "iteracion"
+    imprimir i
+    imprimir ""
+    mientras iteracion != "salir" hacer
+    pausa("Pulse una tecla para seguir")
+    # limpiar_consola
+
+    imprimir "========== Prueba de la JMN =========="
+    imprimir "Ingrese 'salir' para terminar"
+    imprimir_sin_salto "Ingrese el nombre de la iteración: "
+        ingresar_texto iteracion
+        buscar iteracion
+        imprimir_sin_salto "Resultado: "
+        imprimir_id resultado
+        imprimir resultado > 0
+        imprimir ""
+    fin_mientras
+    cerrar_memoria()
+fin_principal

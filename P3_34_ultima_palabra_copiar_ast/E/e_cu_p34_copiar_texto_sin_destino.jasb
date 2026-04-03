@@ -1,0 +1,5 @@
+# E: copiar_texto como sentencia AST sin `en destino`
+
+principal
+    copiar_texto("hola")
+fin_principal

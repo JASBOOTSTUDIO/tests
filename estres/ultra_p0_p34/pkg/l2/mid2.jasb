@@ -1,0 +1,17 @@
+usar { ultra_mid3 } de "../l3/mid3.jasb"
+
+enviar funcion ultra_mid2(entero seed) retorna entero
+    mapa Mp = mapa_crear()
+    entero i = 0
+    entero acc = 0
+    mapa_poner(Mp, 0, 0)
+    mapa_poner(Mp, 1, 0)
+    mapa_poner(Mp, 2, 0)
+    mientras i < 16 hacer
+        entero v = ultra_mid3(seed + i)
+        mapa_poner(Mp, i % 3, (mapa_obtener(Mp, i % 3) + v) % 10007)
+        acc = acc + mapa_obtener(Mp, i % 3)
+        i += 1
+    fin_mientras
+    retornar acc
+fin_funcion

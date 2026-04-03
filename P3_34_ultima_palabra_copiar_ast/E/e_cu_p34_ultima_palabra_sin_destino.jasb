@@ -1,0 +1,5 @@
+# E: ultima_palabra como sentencia AST sin `en destino`
+
+principal
+    ultima_palabra("hola mundo")
+fin_principal

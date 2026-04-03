@@ -1,0 +1,2 @@
+enviar constante entero MAD_ITERS = 120
+enviar constante entero MAD_GPU_ROUNDS = 12

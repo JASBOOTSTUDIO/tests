@@ -1,0 +1,81 @@
+# Suite multiarchivo P0_01..P3_34
+# Salida: checksum, MAD_ITERS, json_acc, MAD_GPU_ROUNDS, tag.
+
+usar todas de "libs/m01_core.jasb"
+usar todo de "libs/m02_texto_json.jasb"
+usar { ast_texto_acc } de "libs/m03_ast_texto.jasb"
+usar { gpu_cpu_checksum, GPU_ROUNDS } de "libs/m04_gpu_cpu.jasb"
+usar { wrap_mix } de "libs/m05_wrap.jasb"
+usar { MAD_ITERS } de "libs/m00_seed.jasb"
+activar_modulo todas de "libs/m03_ast_texto.jasb"
+
+registro EstadoMad
+    entero total
+    entero json_acc
+fin_registro
+
+funcion fib_local(entero n) retorna entero
+    si n <= 1 entonces
+        retornar n
+    fin_si
+    retornar fib_local(n - 1) + fib_local(n - 2)
+fin_funcion
+
+principal
+    macro bump = (x) => x + 2
+
+    EstadoMad st
+    st.total = 0
+    st.json_acc = 0
+
+    st.total = st.total + mad_core_acc(MAD_ITERS)
+    st.json_acc = texto_json_acc(24)
+    st.total = st.total + st.json_acc
+    st.total = st.total + ast_texto_acc(18)
+    st.total = st.total + gpu_cpu_checksum()
+    st.total = st.total + wrap_mix(9)
+    st.total = st.total + fib_local(10)
+    st.total = st.total + bump(7)
+
+    intentar
+        lanzar "boom"
+    atrapar e
+        st.total = st.total + longitud_texto(e)
+    final
+        st.total = st.total + 3
+    fin_intentar
+
+    entero i = 0
+    mientras i < 15 hacer
+        seleccionar i % 4 hacer
+            caso 0
+                st.total = st.total + 5
+            caso 1
+                st.total = st.total + 7
+            defecto
+                st.total = st.total + 3
+        fin_seleccionar
+        si i == 6 entonces
+            i += 1
+            continuar
+        fin_si
+        si i > 12 entonces
+            romper
+        fin_si
+        st.total = st.total + i
+        i += 1
+    fin_mientras
+
+    bool ok = st.total > 1000
+    texto tag = ok ? "ok" : "low"
+
+    imprimir st.total
+    imprimir ""
+    imprimir MAD_ITERS
+    imprimir ""
+    imprimir st.json_acc
+    imprimir ""
+    imprimir GPU_ROUNDS
+    imprimir ""
+    imprimir tag
+fin_principal

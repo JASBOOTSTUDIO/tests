@@ -1,0 +1,11 @@
+# E: dentro de clase no se permiten funciones anidadas; usar campo `funcion nombre`.
+
+clase ConAnidada
+    funcion mala(entero x) retorna entero
+        retornar x
+    fin_funcion
+fin_clase
+
+principal
+    imprimir 0
+fin_principal

@@ -1,0 +1,5 @@
+# E: define_concepto con `como` pero sin descripcion
+
+principal
+    define_concepto "temperatura" como
+fin_principal

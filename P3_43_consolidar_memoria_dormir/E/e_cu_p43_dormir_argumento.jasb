@@ -1,0 +1,5 @@
+# E: `dormir` no admite argumentos (misma regla que `consolidar_memoria` y `consolidar`).
+
+principal
+    dormir("sobrante")
+fin_principal

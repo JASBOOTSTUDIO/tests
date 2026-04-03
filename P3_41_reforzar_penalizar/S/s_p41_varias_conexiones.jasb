@@ -1,0 +1,26 @@
+# S: varias conexiones desde `ctx`; medir fuerzas con llamada directa a `mem_obtener_fuerza`.
+
+principal
+    crear_memoria("../salidas/s_reforzar/p41_lote.jmn", 256, 1024)
+    flotante w = 0.4
+    mem_asociar("ctx", "a", w)
+    mem_asociar("ctx", "b", w)
+    mem_asociar("ctx", "c", w)
+
+    imprimir_flotante mem_obtener_fuerza("ctx", "a")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("ctx", "b")
+    imprimir ""
+    reforzar("ctx", 15)
+    imprimir_flotante mem_obtener_fuerza("ctx", "a")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("ctx", "c")
+    imprimir ""
+    penalizar("ctx", 8)
+    imprimir_flotante mem_obtener_fuerza("ctx", "a")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("ctx", "b")
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

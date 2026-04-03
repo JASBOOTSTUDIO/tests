@@ -1,0 +1,5 @@
+# E: `reforzar` requiere al menos el concepto.
+
+principal
+    reforzar()
+fin_principal

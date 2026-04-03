@@ -1,0 +1,17 @@
+# R: `reforzar` sube y `penalizar` baja la fuerza medida con `mem_obtener_fuerza`.
+# Medir con llamada directa a `imprimir_flotante mem_obtener_fuerza(...)` (sin variable intermedia).
+
+principal
+    crear_memoria("../salidas/r_reforzar/p41_rf_pen.jmn", 128, 512)
+    flotante peso_ini = 0.5
+    mem_asociar("alpha", "beta", peso_ini)
+    imprimir_flotante mem_obtener_fuerza("alpha", "beta")
+    imprimir ""
+    reforzar("alpha", 20)
+    imprimir_flotante mem_obtener_fuerza("alpha", "beta")
+    imprimir ""
+    penalizar("alpha", 10)
+    imprimir_flotante mem_obtener_fuerza("alpha", "beta")
+    imprimir ""
+    cerrar_memoria()
+fin_principal

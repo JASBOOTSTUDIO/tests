@@ -1,0 +1,19 @@
+usar todas de "../l2/mid2.jasb"
+
+enviar funcion ultra_mid1(entero seed) retorna entero
+    entero acc = ultra_mid2(seed)
+    entero i = 0
+    mientras i < 30 hacer
+        acc = acc + (i % 5)
+        si i % 9 == 0 entonces
+            i += 1
+            continuar
+        fin_si
+        si i > 22 entonces
+            romper
+        fin_si
+        acc = acc + i
+        i += 1
+    fin_mientras
+    retornar acc
+fin_funcion

@@ -1,0 +1,6 @@
+usar { mad_mix } de "m01_core.jasb"
+usar { texto_json_acc } de "m02_texto_json.jasb"
+
+enviar funcion wrap_mix(entero n) retorna entero
+    retornar mad_mix(n, texto_json_acc(3))
+fin_funcion

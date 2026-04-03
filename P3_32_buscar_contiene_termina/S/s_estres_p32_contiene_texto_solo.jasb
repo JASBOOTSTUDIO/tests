@@ -1,0 +1,22 @@
+# S: solo contiene_texto (misma cadena en caché, muchas iteraciones)
+# Construcción: 800× concatenar "ab" → longitud 1601. 15000× contiene_texto(s,"ab") → acc 15000
+# Salida: 1601, vacío, 15000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 15000 hacer
+        acc += contiene_texto(s, "ab")
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

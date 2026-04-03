@@ -1,0 +1,24 @@
+# R: listar_archivos / patrón glob
+#
+# CWD = R/.
+# Crea dos archivos y comprueba el listado (nombres ordenados: _a antes que _b).
+# Salida:
+#   2
+#   1
+#   1
+
+principal
+    entero fh = abrir_archivo("p54_r_gl_a.txt", "w")
+    escribir_archivo("a", fh)
+    cerrar_archivo(fh)
+    fh = abrir_archivo("p54_r_gl_b.txt", "w")
+    escribir_archivo("b", fh)
+    cerrar_archivo(fh)
+    texto L = listar_archivos("p54_r_gl_*.txt")
+    lista partes = dividir_texto(L, "\n")
+    imprimir mem_lista_tamano(partes)
+    entero ca = contiene_texto(L, "p54_r_gl_a.txt")
+    entero cb = contiene_texto(L, "p54_r_gl_b.txt")
+    imprimir ca
+    imprimir cb
+fin_principal

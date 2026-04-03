@@ -1,0 +1,5 @@
+# E: crear_memoria sin coma entre argumentos
+
+principal
+    crear_memoria("tests/P3_36_crear_cerrar_memoria/p36_bad.jmn" 128, 512)
+fin_principal

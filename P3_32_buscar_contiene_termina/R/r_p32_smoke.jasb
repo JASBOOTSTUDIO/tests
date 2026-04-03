@@ -1,0 +1,44 @@
+# R: buscar_en_texto, contiene_texto, termina_con (expresión, entero 0/1)
+#
+# Salida esperada:
+#   1
+#   (vacío)
+#   0
+#   (vacío)
+#   1
+#   (vacío)
+#   0
+#   (vacío)
+#   1
+#   (vacío)
+#   1
+#   (vacío)
+#   0
+#   (vacío)
+
+principal
+    entero v1 = contiene_texto("hola", "ol")
+    imprimir v1
+    imprimir ""
+    entero v2 = contiene_texto("hola", "xyz")
+    imprimir v2
+    imprimir ""
+    entero v3 = buscar_en_texto("abcdef", "cde")
+    imprimir v3
+    imprimir ""
+    entero v4 = buscar_en_texto("abc", "z")
+    imprimir v4
+    imprimir ""
+    entero v5 = contiene_texto("alfa", "alfa")
+    imprimir v5
+    imprimir ""
+    entero v6 = buscar_en_texto("alfa", "alfa")
+    imprimir v6
+    imprimir ""
+    entero v7 = termina_con("archivo.jasb", ".jasb")
+    imprimir v7
+    imprimir ""
+    entero v8 = termina_con("archivo.jasb", ".txt")
+    imprimir v8
+    imprimir ""
+fin_principal

@@ -1,0 +1,16 @@
+funcion sumar_muchos(
+    entero n1,
+    entero n2,
+    entero n3,
+    entero n4,
+    entero n5,
+    entero n6,
+    entero n7,
+    entero n8
+) retorna entero
+    retornar n1 + n2 + n3 + n4 + n5 + n6 + n7 + n8
+fin_funcion
+
+principal
+    imprimir sumar_muchos(1, 2, 3, 4, 5, 6, 7, 8)
+fin_principal

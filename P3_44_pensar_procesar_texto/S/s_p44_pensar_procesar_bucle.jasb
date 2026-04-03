@@ -1,0 +1,19 @@
+# S: muchas rondas de `pensar` y `procesar_texto` sobre una sola memoria.
+
+principal
+    crear_memoria("../salidas/s_p44/p44_estres.jmn", 256, 1024)
+    recordar "semilla"
+
+    entero i = 0
+    mientras i < 400 hacer
+        pensar "semilla"
+        texto u = "tick"
+        procesar_texto(u)
+        i = i + 1
+    fin_mientras
+
+    imprimir i
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

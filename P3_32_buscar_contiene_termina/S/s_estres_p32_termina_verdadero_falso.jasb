@@ -1,0 +1,26 @@
+# S: termina_con alternando sufijo correcto / incorrecto
+# Pares: termina en "b" → termina_con(s,"b") = 1; impares: termina_con(s,"z") = 0. 16000 vueltas → acc 8000
+# Salida: 1601, vacío, 8000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 16000 hacer
+        si j % 2 == 0 entonces
+            acc += termina_con(s, "b")
+        sino
+            acc += termina_con(s, "z")
+        fin_si
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

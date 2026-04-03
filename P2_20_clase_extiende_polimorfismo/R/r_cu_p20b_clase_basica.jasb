@@ -1,0 +1,13 @@
+# R: clase sin herencia; mismas reglas que registro para campos.
+#     Salida esperada: 5 y la linea con volcado del registro (contiene contador=5).
+
+clase Caja
+    entero contador
+fin_clase
+
+principal
+    Caja c
+    c.contador = 5
+    imprimir c.contador
+    imprimir "\n${c}\n"
+fin_principal
