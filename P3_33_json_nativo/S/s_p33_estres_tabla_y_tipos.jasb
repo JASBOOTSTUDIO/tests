@@ -1,0 +1,20 @@
+# S: objeto con tablas, anidacion y mezcla de escalares; round-trip logico.
+
+principal
+    entero doc = json_parse("{\"items\":[{\"id\":1,\"ok\":true,\"tag\":\"a\"},{\"id\":2,\"ok\":false,\"tag\":\"b\"}],\"meta\":{\"n\":2,\"pi\":3.25},\"sin_elementos\":[],\"flags\":[true,false,true]}")
+    entero items = json_objeto_obtener(doc, "items")
+    entero meta = json_objeto_obtener(doc, "meta")
+    entero vacia = json_objeto_obtener(doc, "sin_elementos")
+    entero flags = json_objeto_obtener(doc, "flags")
+    texto re_packed = json_stringify(doc)
+    entero doc2 = json_parse(re_packed)
+    imprimir json_lista_tamano(json_objeto_obtener(doc2, "items"))
+    imprimir json_lista_tamano(items)
+    imprimir json_lista_tamano(vacia)
+    imprimir json_lista_tamano(flags)
+    imprimir json_a_bool(json_lista_obtener(flags, 2))
+    imprimir json_a_entero(json_objeto_obtener(json_lista_obtener(items, 0), "id"))
+    imprimir json_a_texto(json_objeto_obtener(json_lista_obtener(items, 1), "tag"))
+    imprimir json_a_bool(json_objeto_obtener(json_lista_obtener(items, 0), "ok"))
+    imprimir_flotante json_a_flotante(json_objeto_obtener(meta, "pi"))
+fin_principal

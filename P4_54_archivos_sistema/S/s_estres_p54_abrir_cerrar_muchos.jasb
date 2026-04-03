@@ -1,0 +1,24 @@
+# S: muchos ciclos abrir / cerrar (modo escritura)
+#
+# CWD = S/. Salida: última línea = 1 (éxito).
+# No imprime una línea por iteración para no saturar la consola.
+
+principal
+    entero i = 0
+    mientras i < 3 hacer
+        texto suf = str_desde_numero(i)
+        texto n1 = concatenar("p54_s_ac_", suf)
+        texto nom = concatenar(n1, ".tmp")
+        entero fh = abrir_archivo(nom, "w")
+        si fh == 0 entonces
+            imprimir 0
+            romper
+        fin_si
+        escribir_archivo("x", fh)
+        cerrar_archivo(fh)
+        i += 1
+    fin_mientras
+    si i == 3000 entonces
+        imprimir 1
+    fin_si
+fin_principal

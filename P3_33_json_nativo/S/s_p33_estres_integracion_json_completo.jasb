@@ -1,0 +1,75 @@
+# S: integracion — bloque `objeto`, literal `json { }` plano, parse tabla (items/meta/flags),
+#    round-trip stringify→parse temprano, arbol anidado l1..l4, sumas en bucles, hibrido 1..25,
+#    stringify compacto y sangría; ejercita json_objeto_obtener, lista/tamano/obtener, json_a_*.
+
+principal
+    objeto manifest {
+        etapa: "p33_integracion"
+        esperado_items: 2
+        esperado_suma_y: 60
+        esperado_suma_0_19: 190
+        esperado_suma_1_25: 325
+        esperado_x_l4: 99
+    }
+    objeto capsula = json {
+        revision: 1
+        etiqueta: "capsula_escalares"
+        "de": 1
+        checksum_triangular_8: 36
+    }
+    entero doc = json_parse("{\"items\":[{\"id\":1,\"ok\":true,\"tag\":\"a\"},{\"id\":2,\"ok\":false,\"tag\":\"b\"}],\"meta\":{\"n\":2,\"pi\":3.25},\"sin_elementos\":[],\"flags\":[true,false,true]}")
+    entero items = json_objeto_obtener(doc, "items")
+    entero meta = json_objeto_obtener(doc, "meta")
+    entero vacia = json_objeto_obtener(doc, "sin_elementos")
+    entero flags = json_objeto_obtener(doc, "flags")
+    texto re_packed = json_stringify(doc)
+    entero doc2 = json_parse(re_packed)
+    imprimir json_lista_tamano(json_objeto_obtener(doc2, "items"))
+    imprimir json_lista_tamano(items)
+    imprimir json_lista_tamano(vacia)
+    imprimir json_lista_tamano(flags)
+    imprimir json_a_bool(json_lista_obtener(flags, 2))
+    imprimir json_a_entero(json_objeto_obtener(json_lista_obtener(items, 0), "id"))
+    imprimir json_a_texto(json_objeto_obtener(json_lista_obtener(items, 1), "tag"))
+    imprimir json_a_bool(json_objeto_obtener(json_lista_obtener(items, 0), "ok"))
+    entero tree = json_parse("{\"l1\":{\"l2\":{\"l3\":{\"l4\":{\"x\":99,\"y\":[10,20,30]}}}}}")
+    entero l4 = json_objeto_obtener(json_objeto_obtener(json_objeto_obtener(json_objeto_obtener(tree, "l1"), "l2"), "l3"), "l4")
+    imprimir json_a_entero(json_objeto_obtener(l4, "x"))
+    entero ys = json_objeto_obtener(l4, "y")
+    entero i = 0
+    entero suma_y = 0
+    mientras i < json_lista_tamano(ys) hacer
+        suma_y = suma_y + json_a_entero(json_lista_obtener(ys, i))
+        i = i + 1
+    fin_mientras
+    imprimir suma_y
+    entero serie = json_parse("{\"nums\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}")
+    entero nums = json_objeto_obtener(serie, "nums")
+    entero j = 0
+    entero suma_0_19 = 0
+    mientras j < json_lista_tamano(nums) hacer
+        suma_0_19 = suma_0_19 + json_a_entero(json_lista_obtener(nums, j))
+        j = j + 1
+    fin_mientras
+    imprimir suma_0_19
+    texto payload_25 = "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}"
+    entero datos_25 = json_parse(payload_25)
+    entero arr25 = json_objeto_obtener(datos_25, "nums")
+    entero k = 0
+    entero suma_1_25 = 0
+    mientras k < json_lista_tamano(arr25) hacer
+        suma_1_25 = suma_1_25 + json_a_entero(json_lista_obtener(arr25, k))
+        k = k + 1
+    fin_mientras
+    imprimir suma_1_25
+    imprimir json_a_entero(json_objeto_obtener(capsula, "revision"))
+    imprimir json_a_texto(json_objeto_obtener(capsula, "etiqueta"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "de"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "checksum_triangular_8"))
+    imprimir json_a_texto(json_objeto_obtener(manifest, "etapa"))
+    imprimir json_a_entero(json_objeto_obtener(manifest, "esperado_items"))
+    imprimir json_stringify(capsula)
+    entero sang = 2
+    imprimir json_stringify(tree, sang)
+    imprimir_flotante json_a_flotante(json_objeto_obtener(meta, "pi"))
+fin_principal

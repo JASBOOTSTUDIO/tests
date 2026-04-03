@@ -1,0 +1,6 @@
+# E: termina_con con un solo argumento
+
+principal
+    entero x = termina_con("solo")
+    imprimir x
+fin_principal

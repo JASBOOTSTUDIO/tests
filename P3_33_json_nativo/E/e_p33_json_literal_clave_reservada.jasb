@@ -1,0 +1,6 @@
+/* Debe fallar compilacion: `a` es palabra reservada; no puede ser clave sin comillas en json/objeto { }. */
+principal
+    objeto u {
+        a: 1
+    }
+fin_principal

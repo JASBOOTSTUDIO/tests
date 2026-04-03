@@ -1,0 +1,5 @@
+# E: `recordar "x" con valor` sin la expresion final.
+
+principal
+    recordar "edad" con valor
+fin_principal

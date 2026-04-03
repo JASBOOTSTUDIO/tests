@@ -1,0 +1,6 @@
+# E: fs_listar() sin patrón
+
+principal
+    texto L = fs_listar()
+    imprimir longitud(L)
+fin_principal

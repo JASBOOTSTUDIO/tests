@@ -1,0 +1,6 @@
+principal
+    objeto u {
+        clave: 1
+    }
+    imprimir json_a_entero(json_objeto_obtener(u, "clave"))
+fin_principal

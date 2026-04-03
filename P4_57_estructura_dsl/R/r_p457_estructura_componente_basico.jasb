@@ -1,0 +1,16 @@
+Estructa Saludo(nombre) {
+    contenido {
+        tarjeta {
+            titulo: "Saludo"
+            contenido {
+                texto nombre
+            }
+        }
+    }
+}
+
+principal
+    texto html = Saludo("Hola DSL")
+    imprimir contiene_texto(html, "Hola DSL")
+    imprimir longitud_texto(html) > 0
+fin_principal

@@ -1,0 +1,57 @@
+# Ultra suite P0_01..P3_34 con imports encadenados y rutas cruzadas.
+
+usar todas de "pkg/l1/mid1.jasb"
+usar { ultra_leaf_score, ULTRA_LEAF_ITERS } de "pkg/l4/leaf.jasb"
+usar { ultra_text_wrap } de "mods/text_wrap.jasb"
+activar_modulo todas de "pkg/l3/mid3.jasb"
+
+funcion fib_local(entero n) retorna entero
+    si n <= 1 entonces
+        retornar n
+    fin_si
+    retornar fib_local(n - 1) + fib_local(n - 2)
+fin_funcion
+
+principal
+    entero acc = 0
+    macro bump = (x) => x + 1
+
+    acc = acc + ultra_mid1(7)
+    acc = acc + ultra_leaf_score(4)
+    acc = acc + ultra_text_wrap(3)
+    acc = acc + fib_local(9)
+    acc = acc + bump(11)
+    
+
+    intentar
+        lanzar "boom"
+    atrapar e
+        acc = acc + longitud_texto(e)
+    final
+        acc = acc + 2
+    fin_intentar
+
+    entero k = 0
+    mientras k < 40 hacer
+        seleccionar k % 3 hacer
+            caso 0
+                acc = acc + 5
+            caso 1
+                acc = acc + 7
+            defecto
+                acc = acc + 3
+        fin_seleccionar
+        k += 1
+    fin_mientras
+
+    bool ok = acc > 1000
+    texto tag = ok ? "ok" : "low"
+
+    imprimir acc
+    imprimir ""
+    imprimir ultra_text_wrap(0)
+    imprimir ""
+    imprimir ULTRA_LEAF_ITERS
+    imprimir ""
+    imprimir tag
+fin_principal

@@ -1,0 +1,17 @@
+# R: leer campos de un `objeto` con la API JSON e imprimir el documento como texto JSON (compacto y con sangria).
+
+principal
+    objeto capsula = json {
+        etiqueta: "hibrido"
+        claves: 25
+        suma_esperada: 325
+        "de": 42
+    }
+    imprimir json_a_texto(json_objeto_obtener(capsula, "etiqueta"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "claves"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "suma_esperada"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "de"))
+    imprimir json_stringify(capsula)
+    entero sang = 2
+    imprimir json_stringify(capsula, sang)
+fin_principal

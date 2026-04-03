@@ -1,0 +1,50 @@
+# S: muchas claves escalares en un literal (sin listas ni json anidado); comillas para reservadas; triangular 1..30 = 465.
+
+principal
+    objeto mega = json {
+        etiqueta: "estres_declarativo"
+        escala_01: 1
+        escala_02: 2
+        escala_03: 3
+        escala_04: 4
+        escala_05: 5
+        escala_06: 6
+        escala_07: 7
+        escala_08: 8
+        escala_09: 9
+        escala_10: 10
+        escala_11: 11
+        escala_12: 12
+        escala_13: 13
+        escala_14: 14
+        escala_15: 15
+        escala_16: 16
+        escala_17: 17
+        escala_18: 18
+        escala_19: 19
+        escala_20: 20
+        escala_21: 21
+        escala_22: 22
+        escala_23: 23
+        escala_24: 24
+        escala_25: 25
+        escala_26: 26
+        escala_27: 27
+        escala_28: 28
+        escala_29: 29
+        escala_30: 30
+        suma_triangular: 465
+        pi_aprox: 3.14159
+        "a": 7700
+        "de": 8800
+        "que": 9900
+    }
+    imprimir json_a_entero(json_objeto_obtener(mega, "escala_01"))
+    imprimir json_a_entero(json_objeto_obtener(mega, "escala_30"))
+    imprimir json_a_entero(json_objeto_obtener(mega, "suma_triangular"))
+    imprimir json_a_texto(json_objeto_obtener(mega, "etiqueta"))
+    imprimir json_a_entero(json_objeto_obtener(mega, "a"))
+    imprimir json_a_entero(json_objeto_obtener(mega, "de"))
+    imprimir json_a_entero(json_objeto_obtener(mega, "que"))
+    imprimir_flotante json_a_flotante(json_objeto_obtener(mega, "pi_aprox"))
+fin_principal

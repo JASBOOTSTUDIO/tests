@@ -1,0 +1,6 @@
+# E: listar_archivos() sin patrón
+
+principal
+    texto L = listar_archivos()
+    imprimir longitud(L)
+fin_principal

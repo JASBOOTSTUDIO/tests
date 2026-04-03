@@ -1,0 +1,27 @@
+# S: lote de `recordar` sin valor y con valor en una sola sesion.
+#
+# Salida esperada:
+#   nodo_final
+#   (vacio)
+#   dato_final
+#   (vacio)
+
+principal
+    entero i = 0
+    crear_memoria("../salidas/s_recordar/p37_recordar.jmn", 256, 1024)
+    mientras i < 30 hacer
+        recordar "nodo_${i}"
+        recordar "clave_${i}" con valor "dato_${i}"
+        i += 1
+    fin_mientras
+    recordar "nodo_final"
+    recordar "clave_final" con valor "dato_final"
+
+    buscar "nodo_final"
+    imprimir_id resultado
+    imprimir ""
+    buscar "clave_final"
+    imprimir_id resultado
+    imprimir ""
+    cerrar_memoria()
+fin_principal

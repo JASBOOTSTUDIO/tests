@@ -1,0 +1,8 @@
+# E: falta fin_clase — el compilador debe rechazar el archivo.
+
+clase Incompleta
+    entero n
+
+principal
+    imprimir 0
+fin_principal

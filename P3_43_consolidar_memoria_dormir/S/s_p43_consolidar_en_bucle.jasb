@@ -1,0 +1,23 @@
+# S: alternar los tres alias muchas veces sobre el mismo par de conceptos.
+
+principal
+    crear_memoria("../salidas/s_consolidar/p43_estres.jmn", 256, 1024)
+    flotante w = 0.61
+    mem_asociar("hilo", "nodo_a", w)
+    mem_asociar("hilo", "nodo_b", w)
+
+    entero r = 0
+    mientras r < 10 hacer
+        consolidar_memoria()
+        dormir()
+        consolidar()
+        r = r + 1
+    fin_mientras
+
+    imprimir_flotante mem_obtener_fuerza("hilo", "nodo_a")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("hilo", "nodo_b")
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

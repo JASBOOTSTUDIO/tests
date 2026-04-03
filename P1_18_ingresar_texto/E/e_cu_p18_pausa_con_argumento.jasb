@@ -1,0 +1,5 @@
+# E: `pausa` acepta como maximo un mensaje opcional.
+
+principal
+    pausa("uno", "dos")
+fin_principal

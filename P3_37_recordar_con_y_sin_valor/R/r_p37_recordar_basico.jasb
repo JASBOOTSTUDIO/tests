@@ -1,0 +1,24 @@
+# R: `recordar` sin valor guarda el concepto; `recordar ... con valor` asocia clave -> valor.
+#
+# Salida esperada:
+#   animal
+#   (vacio)
+#   veinticinco
+#   (vacio)
+
+principal
+    crear_memoria("../salidas/r_recordar/p37_recordar.jmn", 128, 512)
+    
+
+    recordar "animal"
+    buscar "animal"
+    imprimir_id resultado
+    imprimir ""
+
+    recordar "edad" con valor "veinticinco"
+    buscar "edad"
+    imprimir_id resultado
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

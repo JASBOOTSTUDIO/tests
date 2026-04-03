@@ -1,0 +1,16 @@
+# R: `pensar` llena `resultado`; `procesar_texto` como expresión conserva el id de texto.
+
+principal
+    crear_memoria("../salidas/r_p44/p44_basico.jmn", 128, 512)
+
+    recordar "nucleo"
+    pensar "nucleo"
+    imprimir_id resultado
+    imprimir ""
+
+    texto t = "ondas"
+    imprimir_id procesar_texto(t)
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

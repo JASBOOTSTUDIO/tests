@@ -1,0 +1,9 @@
+# E: registro cerrado con fin_clase (debe ser fin_registro).
+
+registro RMal
+    entero n
+fin_clase
+
+principal
+    imprimir 0
+fin_principal

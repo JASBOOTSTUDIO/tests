@@ -1,0 +1,10 @@
+principal
+    bytes b = bytes_desde_texto("hola")
+    imprimir bytes_tamano(b)
+    imprimir bytes_obtener(b, 1)
+    bytes_poner(b, 1, codigo_caracter("a"))
+    imprimir bytes_a_texto(b)
+    bytes suf = bytes_desde_texto(" mundo")
+    bytes unido = bytes_anexar(b, suf)
+    imprimir bytes_a_texto(unido)
+fin_principal

@@ -1,0 +1,5 @@
+# E: `procesar_texto` exige un argumento.
+
+principal
+    procesar_texto()
+fin_principal

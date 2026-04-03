@@ -1,0 +1,5 @@
+usar todas de "..\\..\\..\\stdlib\\forja\\landig.jasb"
+
+principal
+    imprimir longitud_texto(landing_page)
+fin_principal

@@ -1,0 +1,26 @@
+# S: muchas llamadas indirectas a traves de un campo `funcion` en instancia.
+#     Salida esperada: 3000 (incrementos desde 0).
+
+funcion inc(entero x) retorna entero
+    retornar x + 1
+fin_funcion
+
+clase Contenedor
+    funcion paso
+fin_clase
+
+principal
+    Contenedor w
+    funcion h
+    h = inc
+    w.paso = h
+    entero acc
+    entero i
+    acc = 0
+    i = 0
+    mientras i < 3000 hacer
+        acc = w.paso(acc)
+        i = i + 1
+    fin_mientras
+    imprimir acc
+fin_principal

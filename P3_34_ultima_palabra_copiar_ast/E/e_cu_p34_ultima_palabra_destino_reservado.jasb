@@ -1,0 +1,5 @@
+# E: ultima_palabra con destino invalido (palabra reservada)
+
+principal
+    ultima_palabra("hola mundo") en si
+fin_principal

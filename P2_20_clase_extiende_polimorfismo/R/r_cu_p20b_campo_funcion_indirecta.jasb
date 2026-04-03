@@ -1,0 +1,26 @@
+# R: campo `funcion` + llamada indirecta obj.campo(args) (polimorfismo manual).
+#     Salida esperada: 300 luego 7 (triplica(100) y campo id heredado).
+
+funcion triplica(entero n) retorna entero
+    retornar n + n + n
+fin_funcion
+
+clase BaseFn
+    entero id
+fin_clase
+
+clase ImplFn extiende BaseFn
+    funcion ejecutar
+fin_clase
+
+principal
+    ImplFn inst
+    funcion ref_triplica
+    ref_triplica = triplica
+    inst.id = 7
+    inst.ejecutar = ref_triplica
+    entero r
+    r = inst.ejecutar(100)
+    imprimir r
+    imprimir inst.id
+fin_principal

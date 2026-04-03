@@ -1,0 +1,11 @@
+# R: lambda en variable `funcion` capturando una variable local del scope exterior.
+
+funcion aplicar(funcion f, entero v) retorna entero
+    retornar f(v)
+fin_funcion
+
+principal
+    entero base = 10
+    funcion suma = (entero x) => x + base
+    imprimir aplicar(suma, 5)
+fin_principal

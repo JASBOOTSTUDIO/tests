@@ -1,0 +1,27 @@
+# R: el error por memoria abierta al retornar puede capturarse con `intentar`/`atrapar`
+#
+# Salida esperada:
+#   atrapado
+#   (vacio)
+#   1
+#   (vacio)
+
+funcion abrir_y_salir_mal()
+    crear_memoria("../salidas/r_intentar/p36_try_catch.jmn", 64, 128)
+    recordar "estado" con valor 1
+    retornar 0
+fin_funcion 
+
+principal
+    intentar
+        entero r = abrir_y_salir_mal()
+        imprimir r
+        imprimir "no_deberia"
+    atrapar err
+        imprimir "\rojoatrapado: ${err}\norm"
+        imprimir ""
+        imprimir contiene_texto(err, "aun no se ha cerrado")
+        imprimir ""
+        cerrar_memoria()
+    fin_intentar
+fin_principal

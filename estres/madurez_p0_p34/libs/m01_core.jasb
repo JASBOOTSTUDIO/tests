@@ -1,0 +1,28 @@
+usar { MAD_ITERS } de "m00_seed.jasb"
+
+enviar funcion mad_mix(entero ax, entero bx) retorna entero
+    retornar (ax * 97 + bx * 31 + 11) % 10007
+fin_funcion
+
+enviar funcion mad_core_acc(entero n) retorna entero
+    lista L = crear_lista()
+    mapa Mp = mapa_crear()
+    entero i = 0
+    entero acc = 0
+    mapa_poner(Mp, 0, 1)
+    mapa_poner(Mp, 1, 2)
+    mientras i < n hacer
+        entero v = mad_mix(i, acc + 1)
+        si i % 5 == 0 entonces
+            mem_lista_agregar(L, v)
+        fin_si
+        mapa_poner(Mp, i % 2, (mapa_obtener(Mp, i % 2) + v) % 9973)
+        acc = acc + bit_shl(i % 7, 1) + bit_shr(128 + i, 1)
+        acc = acc + mapa_obtener(Mp, i % 2)
+        si mem_lista_tamano(L) > 0 entonces
+            acc = acc + mem_lista_obtener(L, mem_lista_tamano(L) - 1) % 101
+        fin_si
+        i += 1
+    fin_mientras
+    retornar acc + mem_lista_tamano(L) + MAD_ITERS
+fin_funcion

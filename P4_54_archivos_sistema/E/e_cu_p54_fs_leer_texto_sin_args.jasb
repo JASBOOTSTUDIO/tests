@@ -1,0 +1,6 @@
+# E: fs_leer_texto() sin ruta
+
+principal
+    texto t = fs_leer_texto()
+    imprimir longitud(t)
+fin_principal

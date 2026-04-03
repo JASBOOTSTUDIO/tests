@@ -1,0 +1,19 @@
+# R: la sentencia `asociar` y la llamada `mem_asociar` crean conexiones medibles.
+
+principal
+    crear_memoria("../salidas/r_asociar/p39_asociar.jmn", 128, 512)
+
+    flotante peso_llamada = 0.5
+    asociar "manzana" con "fruta"
+    asociar "manzana" con "rojo"
+    mem_asociar("manzana", "dulce", peso_llamada)
+
+    imprimir_flotante mem_obtener_fuerza("manzana", "fruta")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("manzana", "rojo")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("manzana", "dulce")
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

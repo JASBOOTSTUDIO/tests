@@ -1,0 +1,6 @@
+# E: json_stringify solo admite hasta dos argumentos (handle y sangria opcional).
+
+principal
+    entero r = json_parse("{\"a\":1}")
+    imprimir json_stringify(r, 2, 9)
+fin_principal

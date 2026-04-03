@@ -1,0 +1,5 @@
+# E: `aprender concepto con` debe exigir `peso <valor>`.
+
+principal
+    aprender "animal" con
+fin_principal

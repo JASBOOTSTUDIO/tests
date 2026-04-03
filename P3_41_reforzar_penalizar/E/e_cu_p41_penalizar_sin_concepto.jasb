@@ -1,0 +1,5 @@
+# E: `penalizar` requiere al menos el concepto.
+
+principal
+    penalizar()
+fin_principal

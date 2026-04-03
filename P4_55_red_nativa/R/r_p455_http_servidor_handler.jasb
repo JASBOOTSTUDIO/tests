@@ -1,0 +1,10 @@
+usar todas de "..\\..\\..\\stdlib\\http\\http_basico.jasb"
+
+funcion manejar_peticion(texto solicitud) retorna texto
+    texto ruta = http_extraer_ruta(solicitud)
+    retornar concatenar("ruta=", ruta)
+fin_funcion
+
+principal
+    imprimir http_escuchar_una_vez("127.0.0.1", 18082, manejar_peticion)
+fin_principal

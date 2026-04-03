@@ -1,0 +1,27 @@
+# R: crear_memoria / cerrar_memoria con reapertura simple
+#
+# Salida esperada:
+#   1
+#   edad
+#   (vacio)
+#   1
+#   (vacio)
+
+principal
+    crear_memoria("../salidas/r_smoke_1/p36_smoke.jmn", 256, 1024)
+    crear_memoria("../salidas/r_smoke_2/p36_smoke.jmn", 256, 1023)
+    recordar "edad" con valor 25
+    buscar "edad"
+    entero r1 = resultado
+    imprimir r1 > 0
+    imprimir_id resultado
+    imprimir ""
+    # cerrar_memoria()
+
+    buscar "edad"
+    entero r2 = resultado
+    imprimir r1 == r2
+    imprimir_id resultado
+    imprimir ""
+    # cerrar_memoria()
+fin_principal

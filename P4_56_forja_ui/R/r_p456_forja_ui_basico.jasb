@@ -1,0 +1,14 @@
+usar todas de "..\\..\\..\\stdlib\\forja\\forja.jasb"
+usar todas de "..\\..\\..\\stdlib\\Estructa\\codigo-jasb\\estructura.jasb"
+
+principal
+    texto solicitud = "GET /?contador=7&nombre=ana HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+    imprimir estructura_ruta_sin_query(solicitud)
+    imprimir estructura_estado_entero(solicitud, "contador", 0)
+    imprimir estructura_estado_texto(solicitud, "nombre", "nadie")
+
+    texto cuerpo = estructura_tarjeta("Base", concatenar(estructura_titulo("Hola"), estructura_texto("Mundo")))
+    texto pagina = estructura_pagina("Demo", "Estructa", cuerpo)
+    imprimir contiene_texto(pagina, "HTTP/1.1 200 OK")
+    imprimir contiene_texto(pagina, "fui-tarjeta")
+fin_principal

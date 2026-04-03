@@ -1,0 +1,7 @@
+principal
+    entero root = json_parse("{\"value\":12,\"flag\":false,\"name\":\"jasboot\"}")
+    imprimir "--- compacto ---"
+    imprimir json_stringify(root)
+    imprimir "--- formateado (sangria 2) ---"
+    imprimir json_stringify(root, 2)
+fin_principal

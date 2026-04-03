@@ -1,0 +1,25 @@
+# S: lote de aprendizajes por sentencia y llamada en una sola memoria.
+
+principal
+    crear_memoria("../salidas/s_aprender/p40_lote.jmn", 256, 1024)
+
+    flotante mag = 0.4
+    entero i = 0
+    mientras i < 12 hacer
+        aprender "nodo_${i}"
+        i += 1
+    fin_mientras
+
+    aprender("clave_final", mag)
+    aprender_peso("clave_extra", mag)
+
+    buscar "clave_final"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "clave_extra"
+    imprimir_id resultado
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

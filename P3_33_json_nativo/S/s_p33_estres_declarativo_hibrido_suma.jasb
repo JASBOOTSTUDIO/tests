@@ -1,0 +1,25 @@
+# S: capsula declarativa (solo escalares) + tabla numerica via json_parse; suma 1..25 = 325 y comprobacion de claves.
+
+principal
+    objeto capsula = json {
+        etiqueta: "hibrido"
+        claves: 25
+        suma_esperada: 325
+        "de": 42
+    }
+    texto payload = "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}"
+    entero datos = json_parse(payload)
+    entero arr = json_objeto_obtener(datos, "nums")
+    entero i = 0
+    entero suma = 0
+    mientras i < json_lista_tamano(arr) hacer
+        suma = suma + json_a_entero(json_lista_obtener(arr, i))
+        i = i + 1
+    fin_mientras
+    imprimir suma
+    imprimir json_a_entero(json_objeto_obtener(capsula, "suma_esperada"))
+    imprimir json_a_texto(json_objeto_obtener(capsula, "etiqueta"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "claves"))
+    imprimir json_a_entero(json_objeto_obtener(capsula, "de"))
+    imprimir capsula
+fin_principal

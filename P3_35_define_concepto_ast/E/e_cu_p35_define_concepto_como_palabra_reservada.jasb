@@ -1,0 +1,5 @@
+# E: define_concepto con descripcion invalida
+
+principal
+    define_concepto "temperatura" como si
+fin_principal

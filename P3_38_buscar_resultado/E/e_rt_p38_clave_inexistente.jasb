@@ -1,0 +1,9 @@
+# E: `buscar` sobre una clave inexistente debe fallar en tiempo de ejecucion.
+
+principal
+    crear_memoria("../salidas/e_buscar/p38_inexistente.jmn", 128, 512)
+    buscar "fantasma"
+    imprimir_id resultado
+    imprimir ""
+    cerrar_memoria()
+fin_principal

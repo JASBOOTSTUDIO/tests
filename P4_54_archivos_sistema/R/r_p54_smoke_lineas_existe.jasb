@@ -1,0 +1,37 @@
+# R: líneas, existe_archivo, fs_leer_texto, fin_archivo tras última lectura
+#
+# CWD = esta carpeta (R/).
+# Salida esperada (bytes crudos; usar "wb" para no inyectar CR en Windows):
+#   5
+#   2
+#   2
+#   1
+#   0
+#   0
+#   1
+
+principal
+    entero fh = abrir_archivo("p54_r_lines.txt", "wb")
+    escribir_archivo("L1", fh)
+    escribir_archivo("\n", fh)
+    escribir_archivo("L2", fh)
+    cerrar_archivo(fh)
+    texto whole = fs_leer_texto("p54_r_lines.txt")
+    imprimir longitud(whole)
+    fh = abrir_archivo("p54_r_lines.txt", "r")
+    texto t1 = leer_linea_archivo(fh)
+    texto t2 = leer_linea_archivo(fh)
+    imprimir longitud(t1)
+    imprimir longitud(t2)
+    cerrar_archivo(fh)
+    imprimir existe_archivo("p54_r_lines.txt")
+    imprimir existe_archivo("p54_r_NOEXIST_314159.dat")
+    fh = abrir_archivo("p54_r_lines.txt", "r")
+    leer_linea_archivo(fh)
+    leer_linea_archivo(fh)
+    texto despues = leer_linea_archivo(fh)
+    imprimir longitud(despues)
+    entero fe = fin_archivo(fh)
+    imprimir fe
+    cerrar_archivo(fh)
+fin_principal

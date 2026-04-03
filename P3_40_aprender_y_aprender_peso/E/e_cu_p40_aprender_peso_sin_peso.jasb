@@ -1,0 +1,7 @@
+# E: `aprender_peso` requiere dos argumentos.
+
+principal
+    crear_memoria("../salidas/e_aprender/p40_error.jmn", 128, 512)
+    aprender_peso("animal")
+    cerrar_memoria()
+fin_principal

@@ -1,0 +1,9 @@
+# E: extiende un tipo que no existe — fallo en resolve/codegen.
+
+clase Hija extiende TipoQueNoExiste
+    entero z
+fin_clase
+
+principal
+    imprimir 0
+fin_principal

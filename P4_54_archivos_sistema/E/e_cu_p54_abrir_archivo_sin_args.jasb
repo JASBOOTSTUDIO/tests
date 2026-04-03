@@ -1,0 +1,6 @@
+# E: abrir_archivo sin argumentos — fallo de compilación (firma incorporada).
+
+principal
+    entero h = abrir_archivo()
+    imprimir h
+fin_principal

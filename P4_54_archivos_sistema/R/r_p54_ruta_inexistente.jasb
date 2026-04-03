@@ -1,0 +1,12 @@
+# R: archivo ausente — existe 0, fs_leer_texto devuelve longitud 0
+#
+# CWD = R/.
+# Salida:
+#   0
+#   0
+
+principal
+    imprimir existe_archivo("p54_r_absolutely_missing_24601.dat")
+    texto t = fs_leer_texto("p54_r_absolutely_missing_24601.dat")
+    imprimir longitud(t)
+fin_principal

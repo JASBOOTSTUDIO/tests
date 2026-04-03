@@ -19,6 +19,17 @@ Este documento lista **cada** `.jasb` de la carpeta con el mismo criterio que [G
 
 ---
 
+## `r_cu_p18_pausa_basica.jasb`
+- **Convención de nombre:** Prefijo **`r_cu_`**: regresión **curada** (salida suele estar descrita en comentarios).
+- **Comentarios de cabecera en el `.jasb`:**
+  - R: `pausa` muestra un aviso y detiene el flujo hasta pulsar una tecla.
+  - Escenario recomendado: `limpiar_consola()` justo antes para poder inspeccionar el estado previo al avance.
+- **Qué se prueba:** caso **R** interactivo. Debe **compilar** con `jbc` y, en ejecución manual, detenerse en `pausa` hasta una tecla real.
+- **Salida / verificación:** debe verse el mensaje pasado a `pausa("...")`; tras pulsar una tecla, continuar con `despues` y línea vacía. También debe seguir siendo válida la forma corta `pausa` usando el mensaje por defecto.
+- **Fuente:** [`r_cu_p18_pausa_basica.jasb`](./r_cu_p18_pausa_basica.jasb).
+
+---
+
 ## `r_cu_p18_ctrl_condicion_o.jasb`
 - **Convención de nombre:** Prefijo **`r_cu_`**: regresión **curada** (salida suele estar descrita en comentarios).
 - **Comentarios de cabecera en el `.jasb`:**

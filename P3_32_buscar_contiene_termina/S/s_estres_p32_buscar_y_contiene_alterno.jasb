@@ -1,0 +1,26 @@
+# S: alterna buscar_en_texto y contiene_texto (pares / impares) sobre la misma s
+# 8000 iteraciones: 4000 de cada API; ambas ven "ab" → acc 8000 (cada suma 1 por vuelta)
+# Salida: 1601, vacío, 8000, vacío
+
+principal
+    texto s = "x"
+    entero i = 0
+    mientras i < 800 hacer
+        s = concatenar(s, "ab")
+        i += 1
+    fin_mientras
+    entero acc = 0
+    entero j = 0
+    mientras j < 8000 hacer
+        si j % 2 == 0 entonces
+            acc += contiene_texto(s, "ab")
+        sino
+            acc += buscar_en_texto(s, "ab")
+        fin_si
+        j += 1
+    fin_mientras
+    imprimir longitud_texto(s)
+    imprimir ""
+    imprimir acc
+    imprimir ""
+fin_principal

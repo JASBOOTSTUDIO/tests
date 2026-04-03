@@ -1,0 +1,10 @@
+# E: abrir memoria y terminar sin cerrarla
+#
+# Esperado:
+#   error de ejecucion indicando que si se abre una memoria
+#   se debe cerrar con `cerrar_memoria()` antes de terminar.
+
+principal
+    crear_memoria("../salidas/e_sin_cerrar/p36_sin_cerrar.jmn", 64, 128)
+    recordar "estado" con valor 1
+fin_principal

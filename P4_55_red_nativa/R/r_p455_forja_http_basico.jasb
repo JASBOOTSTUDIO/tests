@@ -1,0 +1,21 @@
+usar todas de "..\\..\\..\\stdlib\\forja\\forja.jasb"
+
+funcion app(texto solicitud) retorna texto
+    si forja_es_get(solicitud, "/salud") entonces
+        retornar forja_salud_ok()
+    fin_si
+
+    si forja_es_get(solicitud, "/") entonces
+        retornar forja_texto("Sistema en produccion")
+    fin_si
+
+    retornar forja_no_encontrado()
+fin_funcion
+
+principal
+    imprimir forja_nombre()
+    imprimir forja_firma()
+    imprimir "escuchando en http://127.0.0.1:18086"
+    imprimir "esperando una solicitud..."
+    imprimir forja_http("127.0.0.1", 18086, app)
+fin_principal

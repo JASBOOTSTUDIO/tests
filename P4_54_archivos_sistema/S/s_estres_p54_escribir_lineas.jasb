@@ -1,0 +1,16 @@
+# S: muchas líneas escritas y releídas con fs_leer_texto
+#
+# CWD = S/. Salida: longitud del archivo (> 100000).
+
+principal
+    entero fh = abrir_archivo("p54_s_bulk.txt", "wb")
+    entero i = 0
+    mientras i < 8000 hacer
+        escribir_archivo("Z", fh)
+        escribir_archivo("\n", fh)
+        i += 1
+    fin_mientras
+    cerrar_archivo(fh)
+    texto t = fs_leer_texto("p54_s_bulk.txt")
+    imprimir longitud(t)
+fin_principal

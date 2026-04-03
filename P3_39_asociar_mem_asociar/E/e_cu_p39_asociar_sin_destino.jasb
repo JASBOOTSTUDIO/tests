@@ -1,0 +1,5 @@
+# E: `asociar` exige un destino tras `con`.
+
+principal
+    asociar "origen"
+fin_principal

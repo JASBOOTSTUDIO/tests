@@ -1,0 +1,35 @@
+# S: lote de busquedas con `resultado` mutable y error final capturable.
+
+principal
+    crear_memoria("../salidas/s_buscar/p38_lote.jmn", 256, 1024)
+
+    recordar "clave_0" con valor "valor_0"
+    recordar "clave_1" con valor "valor_1"
+    recordar "clave_2" con valor "valor_2"
+    recordar "clave_3" con valor "valor_3"
+    recordar "clave_4" con valor "valor_4"
+    recordar "clave_5" con valor "valor_5"
+    recordar "clave_6" con valor "valor_6"
+    recordar "clave_7" con valor "valor_7"
+    recordar "clave_8" con valor "valor_8"
+    recordar "clave_9" con valor "valor_9"
+    recordar "clave_10" con valor "valor_10"
+    recordar "clave_11" con valor "valor_11"
+
+    buscar "clave_0"
+    imprimir_id resultado
+    imprimir ""
+
+    buscar "clave_11"
+    imprimir_id resultado
+    imprimir ""
+
+    intentar
+        buscar "clave_999"
+    atrapar error
+        imprimir "\rojo${error}\norm"
+        imprimir ""
+    fin_intentar
+
+    cerrar_memoria()
+fin_principal

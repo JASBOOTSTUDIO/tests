@@ -1,0 +1,12 @@
+usar todas de "..\\..\\..\\stdlib\\api\\api_basica.jasb"
+
+funcion manejar_api(texto solicitud) retorna texto
+    si api_coincide(solicitud, "GET", "/salud") entonces
+        retornar api_json_ok("{\"estado\":\"ok\"}")
+    fin_si
+    retornar api_no_encontrado()
+fin_funcion
+
+principal
+    imprimir api_http_una_vez("127.0.0.1", 18085, manejar_api)
+fin_principal

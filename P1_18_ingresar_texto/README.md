@@ -1,10 +1,12 @@
-# P1 · 18 — `ingresar_texto` y entrada estándar
+# P1 · 18 — `ingresar_texto`, `pausa` y entrada estándar
 
 Cubre el checklist **P1 | 18**. La sentencia `ingresar_texto <variable>` emite `OP_IO_INPUT_REG` y escribe en la variable `texto` (misma ruta que `leer_entrada()` en expresión). La línea leída se guarda siempre como **cadena** (id en caché de texto), incluso si son solo dígitos (`"0"`, `"42"`), para que coincida con el tipo `texto` y comparaciones como `op == "0"`.
 
+La instrucción `pausa` es una espera interactiva con dos formas válidas: `pausa` y `pausa("Mensaje a mostrar")`. Si no se pasa mensaje, imprime `Ingrese una tecla para continuar...`; en ambos casos detiene el flujo hasta que el usuario pulse una tecla. Está pensada para escenas con `limpiar_consola()` o bucles donde se necesita frenar deliberadamente la ejecución para inspeccionar la salida.
+
 - **R/**: eco desde stdin; línea más larga que el buffer interno (256 bytes en `vm.c`, `fgets` → máximo 255 caracteres por lectura).
 - **R/** (`r_cu_p18_ctrl_*.jasb`): `ingresar_texto` como **control de flujo** — `si`, `sino si`, `mientras`, `romper`, `seleccionar`/`caso`, `cuando`/`sino`, condiciones con `y`/`o`, `str_a_entero`, `longitud`/`contiene_texto`, comparación entre líneas, ternario con texto, dígitos como texto (`== "0"`), etc.
-- **E/**: sintaxis inválida; **E (ejecución)** sin `intentar` cuando `str_a_entero` recibe texto no numérico (`e_ej_p18_str_a_entero_no_numerico_sin_intentar.jasb`); notas sobre **EOF** y `--continuo` en la VM.
+- **E/**: sintaxis inválida, incluyendo `pausa` con más de un argumento; **E (ejecución)** sin `intentar` cuando `str_a_entero` recibe texto no numérico (`e_ej_p18_str_a_entero_no_numerico_sin_intentar.jasb`); notas sobre **EOF** y `--continuo` en la VM.
 
 **Ejecutar con tubería (PowerShell, desde la raíz del repo):**
 

@@ -1,0 +1,37 @@
+# R: `consolidar_memoria`, `dormir` y `consolidar` son equivalentes y modifican fuerzas medibles.
+
+principal
+    crear_memoria("../salidas/r_consolidar/p43_aliases.jmn", 128, 512)
+    flotante w_ini = 0.72
+    mem_asociar("origen", "fuerte", w_ini)
+    mem_asociar("origen", "otro", w_ini)
+
+    imprimir "antes"
+    imprimir_flotante mem_obtener_fuerza("origen", "fuerte")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("origen", "otro")
+    imprimir ""
+
+    consolidar_memoria()
+    imprimir "tras_consolidar_memoria"
+    imprimir_flotante mem_obtener_fuerza("origen", "fuerte")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("origen", "otro")
+    imprimir ""
+
+    dormir()
+    imprimir "tras_dormir"
+    imprimir_flotante mem_obtener_fuerza("origen", "fuerte")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("origen", "otro")
+    imprimir ""
+
+    consolidar()
+    imprimir "tras_consolidar"
+    imprimir_flotante mem_obtener_fuerza("origen", "fuerte")
+    imprimir ""
+    imprimir_flotante mem_obtener_fuerza("origen", "otro")
+    imprimir ""
+
+    cerrar_memoria()
+fin_principal

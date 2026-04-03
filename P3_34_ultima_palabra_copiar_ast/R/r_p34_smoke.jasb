@@ -1,0 +1,26 @@
+# R: copiar_texto / ultima_palabra como sentencias AST
+#
+# Salida esperada:
+#   hola
+#   (vacio)
+#   mundo
+#   (vacio)
+#   unico
+#   (vacio)
+
+principal
+    texto copia = ""
+    copiar_texto("hola") en copia
+    imprimir copia
+    imprimir ""
+
+    texto ult1 = ""
+    ultima_palabra("hola mundo") en ult1
+    imprimir ult1
+    imprimir ""
+
+    texto ult2 = ""
+    ultima_palabra("unico") en ult2
+    imprimir ult2
+    imprimir ""
+fin_principal

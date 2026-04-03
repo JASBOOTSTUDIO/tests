@@ -1,0 +1,21 @@
+enviar constante entero ULTRA_LEAF_ITERS = 120
+
+enviar funcion ultra_leaf_score(entero seed) retorna entero
+    entero i = 0
+    entero acc = 0
+    mientras i < ULTRA_LEAF_ITERS hacer
+        texto copia = ""
+        copiar_texto(concatenar("seed ", str_desde_numero((seed + i) % 10))) en copia
+        texto ult = ""
+        ultima_palabra(concatenar("fase ", copia)) en ult
+        entero root = json_parse("{\"hits\":[3,5,8],\"ok\":true}")
+        entero hits = json_objeto_obtener(root, "hits")
+        acc = acc + json_a_entero(json_lista_obtener(hits, i % 3))
+        acc = acc + longitud_texto(copia) + longitud_texto(ult)
+        si json_a_bool(json_objeto_obtener(root, "ok")) entonces
+            acc = acc + 1
+        fin_si
+        i += 1
+    fin_mientras
+    retornar acc
+fin_funcion

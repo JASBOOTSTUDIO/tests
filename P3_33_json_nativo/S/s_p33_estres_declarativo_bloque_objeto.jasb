@@ -1,0 +1,29 @@
+# S: misma semantica que json { } pero con sintaxis `objeto nombre { ... }` (solo escalares).
+
+principal
+    objeto paquete {
+        nombre: "bloque_objeto"
+        p01: 1
+        p02: 2
+        p03: 3
+        p04: 4
+        p05: 5
+        p06: 6
+        p07: 7
+        p08: 8
+        p09: 9
+        p10: 10
+        p11: 11
+        p12: 12
+        p13: 13
+        p14: 14
+        p15: 15
+        checksum: 120
+        "que": 777
+    }
+    imprimir json_a_texto(json_objeto_obtener(paquete, "nombre"))
+    imprimir json_a_entero(json_objeto_obtener(paquete, "p01"))
+    imprimir json_a_entero(json_objeto_obtener(paquete, "p15"))
+    imprimir json_a_entero(json_objeto_obtener(paquete, "checksum"))
+    imprimir json_a_entero(json_objeto_obtener(paquete, "que"))
+fin_principal

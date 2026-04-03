@@ -1,0 +1,9 @@
+# E: clase cerrada con fin_registro (debe ser fin_clase).
+
+clase CerradaMal
+    entero n
+fin_registro
+
+principal
+    imprimir 0
+fin_principal

@@ -1,0 +1,5 @@
+# E: `pensar` exige exactamente un argumento.
+
+principal
+    pensar()
+fin_principal

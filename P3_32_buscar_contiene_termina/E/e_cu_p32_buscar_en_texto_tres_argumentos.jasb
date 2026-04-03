@@ -1,0 +1,6 @@
+# E: buscar_en_texto con tres argumentos
+
+principal
+    entero x = buscar_en_texto("x", "y", "z")
+    imprimir x
+fin_principal

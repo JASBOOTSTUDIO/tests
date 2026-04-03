@@ -1,0 +1,6 @@
+# E: contiene_texto con tres argumentos
+
+principal
+    entero x = contiene_texto("a", "b", "c")
+    imprimir x
+fin_principal

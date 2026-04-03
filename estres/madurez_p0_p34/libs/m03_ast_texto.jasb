@@ -1,0 +1,16 @@
+enviar funcion ast_texto_acc(entero n) retorna entero
+    entero i = 0
+    entero acc = 0
+    mientras i < n hacer
+        texto copia = ""
+        copiar_texto(concatenar("iter ", str_desde_numero(i % 10))) en copia
+        texto ult = ""
+        ultima_palabra(concatenar("fase ", copia)) en ult
+        acc = acc + longitud_texto(copia) + longitud_texto(ult)
+        si contiene_texto(copia, "iter") entonces
+            acc = acc + 1
+        fin_si
+        i += 1
+    fin_mientras
+    retornar acc
+fin_funcion
